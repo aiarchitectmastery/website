@@ -62,6 +62,14 @@
         <p>For an export authorization change, relevant context includes the approved access rule, current handler, authorization helper and tests. Write permission for an unrelated billing module is not needed. If the required test environment is unavailable, the agent reports that evidence gap instead of declaring success.</p>
       </section>
       <h2>The harness is not a prescribed directory structure</h2>
+      <figure class="methodology-figure">
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/aam-methodology-agent-harness-example-narrow.svg" width="420" height="679">
+          <img src="images/aam-methodology-agent-harness-example-wide.svg" width="800" height="577" loading="lazy" decoding="async"
+               alt="Example Agent Harness with six layers: shared instructions always loaded; role definitions with permitted tools; scoped instructions; on-demand skills; human-started phase prompts; reference documents. Skills and delegation never add permissions.">
+        </picture>
+        <figcaption>Skills carry procedures; binding rules stay always loaded. Neither a skill nor a delegation grants extra permissions. Layer names vary by runtime. <span class="meta">One possible implementation, not a required structure. The runtime must actually enforce permissions; written rules alone do not. Source: AAM Methodology v1.3 §§3, 5.</span></figcaption>
+      </figure>
       <p>The methodology does not require one directory name or configuration format. A reference design illustrates the operating environment; it does not establish that an installer or exact configuration schema has been released.</p>
       <h2>Related concepts</h2>
       <ul class="related"><li><a href="task-handoff.html">Task handoff</a> packages selected context for one assignment.</li><li><a href="autonomy-boundaries.html">Autonomy boundaries</a> define permission and escalation expectations.</li><li><a href="runtime-adaptation.html">Runtime adaptation</a> expresses these semantics through actual native conventions.</li></ul>

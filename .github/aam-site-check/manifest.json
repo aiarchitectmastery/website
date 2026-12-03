@@ -261,14 +261,14 @@
       "sha256": "ca1cd0ef07a1d32f4470950b816e661089bb7a5a500a6769e9d172df61aa01e5"
     },
     {
-      "bytes": 7560,
+      "bytes": 8494,
       "path": "methodology/agent-model.html",
-      "sha256": "f7016ad5fb4bee1c40642acf280e562c69ba00bd3449b97412cc4563eb2fc28b"
+      "sha256": "0127560c856a497b4ee1c15f271c4227482b2c75fadd941cd8cb1c993e3acf12"
     },
     {
-      "bytes": 7407,
+      "bytes": 8377,
       "path": "methodology/autonomy-boundaries.html",
-      "sha256": "eb6cb503151a843f995a899fa29f21ec81a0397e8ba032cae1dba391203c6d6d"
+      "sha256": "ada87faeab29d05ff9f1f77fb5f9438e125ed6ebe816cb70df686a946c47c592"
     },
     {
       "bytes": 7768,
@@ -276,9 +276,9 @@
       "sha256": "9cbe3c762db46d84c994397cc07f904dab9d3542685143a31a72bd67824205e6"
     },
     {
-      "bytes": 7581,
+      "bytes": 8588,
       "path": "methodology/context-and-harness.html",
-      "sha256": "d8a60d8cbc83d1c16a1476b922d17b690873ef9fba64da9d8ac57f42ce24b7ee"
+      "sha256": "fc09a73c72eeb8e24649404e2e9a12b4e13721f9ffc782be84a7343679f345c7"
     },
     {
       "bytes": 7960,
@@ -291,9 +291,59 @@
       "sha256": "bf5045c001892795bd9dbfdc18e6deb6119c04c6bad83e3d76f09f1393baefd2"
     },
     {
-      "bytes": 8163,
+      "bytes": 9058,
       "path": "methodology/human-led-model.html",
-      "sha256": "6513fd347502179cce3c2589043f630e65a19ff2f618663802da1e3a36e1eae9"
+      "sha256": "d831f08aa872fd69f7904ce011471f1c5a0625bd1a662d12b7cb467a2b3c960d"
+    },
+    {
+      "bytes": 20184,
+      "path": "methodology/images/aam-methodology-agent-harness-example-narrow.svg",
+      "sha256": "b9c21aaf78a00c70b363790796d864151c8acbb5fa3920e4c3e43b113a897672"
+    },
+    {
+      "bytes": 21359,
+      "path": "methodology/images/aam-methodology-agent-harness-example-wide.svg",
+      "sha256": "1a0d185b271d4a20e93a33cdac53f60e8460a46447ded0258094bd1d944f7d7e"
+    },
+    {
+      "bytes": 22127,
+      "path": "methodology/images/aam-methodology-escalation-example-narrow.svg",
+      "sha256": "ef4b2005ae271438ec94847fa8a83f1c1da12f8af6cdac360805c422eb0e78be"
+    },
+    {
+      "bytes": 23127,
+      "path": "methodology/images/aam-methodology-escalation-example-wide.svg",
+      "sha256": "9138f283d7a1159b4328ac933bb9e153c4367cc4a8bbfdbd9824acf76231be8d"
+    },
+    {
+      "bytes": 25020,
+      "path": "methodology/images/aam-methodology-example-agent-roles-narrow.svg",
+      "sha256": "70ba957b995622d6e3657efad0596d4afd6480bcb1ab544c587e6c2bbf288a51"
+    },
+    {
+      "bytes": 25810,
+      "path": "methodology/images/aam-methodology-example-agent-roles-wide.svg",
+      "sha256": "3a253a32dab76869776185fdffd9a06de5e0802b3524d0b94fdb28fca6c6d115"
+    },
+    {
+      "bytes": 15424,
+      "path": "methodology/images/aam-methodology-human-led-principles-narrow.svg",
+      "sha256": "5c111629f72face0f5153e3438dbe6d3b855d1f65712321d719d0d666b9b053d"
+    },
+    {
+      "bytes": 16934,
+      "path": "methodology/images/aam-methodology-human-led-principles-wide.svg",
+      "sha256": "6c964e889659944dafb446e7cb53a28b61cda1bb86f9847f8103ac3146a77ea7"
+    },
+    {
+      "bytes": 27132,
+      "path": "methodology/images/aam-methodology-workflow-at-a-glance-narrow.svg",
+      "sha256": "439ce20bd2feb50861ed7647f9c28dd7ed94d7906d1393e82ddb2dd88cc5185e"
+    },
+    {
+      "bytes": 29105,
+      "path": "methodology/images/aam-methodology-workflow-at-a-glance-wide.svg",
+      "sha256": "dd4e184d9192b207c0cf33c7815e180784b13828713a3fb9ccb64c73bd7128fd"
     },
     {
       "bytes": 8295,
@@ -306,14 +356,14 @@
       "sha256": "c109bc16de8f88d79c2f1494da043cfc6f8318e2cebb83348dd775604f340367"
     },
     {
-      "bytes": 6430,
+      "bytes": 7361,
       "path": "methodology/index.html",
-      "sha256": "599712f831d24dc5bbe4f6d6ec97114372309f1f050eb9483ff1a0ba76ef569c"
+      "sha256": "815cc5bc9de79674e7740b353ef6b83968112d8e7f50fd830b26b1c91f4c9344"
     },
     {
-      "bytes": 6929,
+      "bytes": 7430,
       "path": "methodology/methodology.css",
-      "sha256": "d2dc5bd20cb83c9003c73a48d9cffce09f545d71f50a14db66487c2dd7ac4efe"
+      "sha256": "91f02f99d8f5bba9ec9020716858a73518d13cda1beeb56ac586df570fdc3330"
     },
     {
       "bytes": 7687,
@@ -397,5 +447,5 @@
     }
   ],
   "schema_version": 1,
-  "sha256": "43fd1ae8dd2175088abe8055279329de08ddf1687bddbc21c8f95b2aa5e03908"
+  "sha256": "7135ff11241d827c07465150664eb9bf84eedf36bc124b2f457bbb24890222c9"
 }

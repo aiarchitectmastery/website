@@ -50,6 +50,14 @@
       <p>A file list states where changes may occur, but not which decisions are permitted. An agent working in one file might still alter an interface, weaken authorization or introduce a new dependency. Boundaries cover decisions, permissions and escalation as well as paths.</p>
       <h2>How to state a useful boundary</h2>
       <ul><li>Specify allowed changes and decisions within the approved requirement.</li><li>Identify protected contracts, data and unrelated behavior.</li><li>Identify permitted tools and execution environments.</li><li>Require a stop when an assumption, permission or dependency invalidates the assignment.</li><li>Specify what the agent should report when it cannot continue safely.</li></ul>
+      <figure class="methodology-figure">
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/aam-methodology-escalation-example-narrow.svg" width="420" height="827">
+          <img src="images/aam-methodology-escalation-example-wide.svg" width="800" height="628" loading="lazy" decoding="async"
+               alt="Example escalation: Builder, Planner, Designer, Human Architect. Each agent stops at ambiguity, escalates one level, and the decision is relayed back down and recorded in the Work Item. Dependent work pauses; independent work continues.">
+        </picture>
+        <figcaption>Example harness design: ambiguity moves up one role at a time; anything affecting intent, architecture or scope is decided by the human. <span class="meta">One possible implementation, not a required AAM structure. With a single agent, escalation goes straight to the human. Source: AAM Methodology v1.3 §§3, 6.</span></figcaption>
+      </figure>
       <section class="example">
         <h2>Constructed boundary: preserve the interface</h2>
         <p>"Update the export authorization handler and its tests using the existing helper. Do not change the public response format or ownership policy. Stop if the helper cannot express the approved rule, and report the conflicting requirement with evidence."</p>
