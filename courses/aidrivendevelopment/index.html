@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =====================================================================
+       LAUNCH SWITCH — read this block first (TASK C009-INTRO-TASK-13, reworked in 13r; made public in TASK-27)
+       Current state: PRE-LAUNCH, LIVE (data-phase="prelaunch"). Since 2026-12-08 (Ari, BOARD D-28) this is a
+       normal public page: file name index.html, "index, follow", registered in content-registry.json as an
+       ordinary indexable page, in sitemap.xml and llms.txt, and linked from /courses/. It is NOT linked from the
+       main navigation. The Thinkific launch switch (planned 2026-12-18) is still PENDING; everything below that
+       says "at launch" has not been done. Local preview: serve gh-pages/ with python3 -m http.server
+       and open /courses/aidrivendevelopment/.
+
+       1. <body data-phase="prelaunch"> is the single switch for everything visible
+          (H1, CTAs, "free to watch" wording, player vs. launch notice, progress UI, next-step block).
+          Change it to "launch" and set THINKIFIC_COURSE_URL in course.js.
+          AFTER the switch, DELETE every node marked data-phase-show="prelaunch" and every comment
+          that starts with ARI-VERIFY or MARKETING-REVIEW, so crawlers never read the
+          inactive phase (13c F7). Keep the switch only in a staging copy.
+       2. Head items that cannot be switched by CSS — change them in the same edit:
+          - <title> and <meta name="description">: launch variants below.
+          - <meta name="robots">: "index, follow" since the pre-launch publication (D-28); stays "index, follow" at launch.
+          - Canonical, Open Graph and Twitter tags: already point at the final address.
+          - JSON-LD Course (prepared in the comment further down; NOT active). Uncomment at launch.
+       3. Also at launch (outside this file): registry/sitemap/llms.txt wording, the /courses/ C009 card
+          (already links here), Thinkific URL. The registry record, sitemap entry and links already exist.
+          Full checklist: agent-workflow/tasks/c009-intro-TASK-13-report.md (section "Rework").
+
+       PER-LESSON AVAILABILITY (staggered opening / NO-GO fallback):
+          Each <article class="c9-lesson"> has data-availability="available" or "soon".
+          To hold a lesson back, change that one attribute to "soon" on that article:
+          the player, "Do this now", recap, Mark as watched and Next buttons are replaced by the poster and
+          "Added to this page soon"; the nav shows "Coming soon"; progress counts only available lessons;
+          earlier "Next lesson" buttons skip to the next available lesson. No dates, no countdown.
+          To release it, change the attribute back to "available" (and set the lesson's video href).
+
+       Launch variants (prepared, not active):
+         title:       Mastering AI Driven Development | AI Architect Mastery
+         description: Four lessons that replace “the agent says it's done” with a reviewable basis for deciding whether to proceed. Modules 2–6 are coming; dates may be updated.
+       ===================================================================== -->
+  <title>Mastering AI Driven Development — Module 1: Free Intro</title>
+  <meta name="description" content="Module 1 of Mastering AI Driven Development: four lessons that replace “the agent says it's done” with a reviewable basis for deciding whether to proceed." />
+
+  <link rel="canonical" href="https://aiarchitectmastery.com/courses/aidrivendevelopment/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#15182A" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mastering AI Driven Development — Module 1: free introduction" />
+  <meta property="og:description" content="Four lessons that replace “the agent says it's done” with a reviewable basis for deciding whether to proceed." />
+  <meta property="og:url" content="https://aiarchitectmastery.com/courses/aidrivendevelopment/" />
+  <meta property="og:image" content="https://aiarchitectmastery.com/assets/images/aam-social-card.jpg" />
+  <meta property="og:site_name" content="AI Architect Mastery" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mastering AI Driven Development — Module 1: free introduction" />
+  <meta name="twitter:description" content="Four lessons that replace “the agent says it's done” with a reviewable basis for deciding whether to proceed." />
+
+  <link rel="icon" type="image/png" href="/assets/images/logo.png" />
+
+  <link rel="preload" href="../../assets/fonts/lato-v25-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/roboto-slab-v36-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="course.css" />
+  <script>document.documentElement.classList.add('nav-ready');</script>
+
+  <!-- Schema.org: page with authorship (active, pre-launch). Person is defined on /about/, Organization on /.
+       This is a WebPage node only: no Course, no offer, no price, no availability claim. The strict check
+       (DATA-05) requires author and publisher ids on every indexable page under courses/.
+       The Course node below is a launch item and stays commented out until the launch switch. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://aiarchitectmastery.com/courses/aidrivendevelopment/#webpage",
+    "url": "https://aiarchitectmastery.com/courses/aidrivendevelopment/",
+    "name": "Mastering AI Driven Development — Module 1: Free Intro",
+    "description": "Module 1 of Mastering AI Driven Development: four lessons that replace “the agent says it's done” with a reviewable basis for deciding whether to proceed.",
+    "inLanguage": "en",
+    "author": {"@id": "https://aiarchitectmastery.com/#ari-vilkman"},
+    "publisher": {"@id": "https://aiarchitectmastery.com/#organization"}
+  }
+  </script>
+
+  <!-- LAUNCH ONLY (not active): Course structured data. At launch, remove the comment
+       markers, check the description with Marketing Assistant, validate with the
+       Google Rich Results Test, and make sure no price or availability claim is added
+       before the offer terms are decided. Update the description at every module release.
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": "https://aiarchitectmastery.com/courses/aidrivendevelopment/#course",
+    "name": "Mastering AI Driven Development",
+    "description": "A human-led course for experienced developers who use AI coding tools: define intent, delegate bounded work, verify against evidence and make decisions you can defend. Module 1 is available; Modules 2–6 are planned.",
+    "url": "https://aiarchitectmastery.com/courses/aidrivendevelopment/",
+    "inLanguage": "en",
+    "provider": {"@id": "https://aiarchitectmastery.com/#organization"},
+    "author": {"@id": "https://aiarchitectmastery.com/#ari-vilkman"},
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "Experienced developers who already use AI coding tools"
+    },
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "courseMode": "online",
+      "courseWorkload": "PT0H"
+    }
+  }
+  </script>
+  (Set courseWorkload from the confirmed final video length, or delete the property.) -->
+
+  <!-- Google tag (GA4) with Consent Mode v2 (basic): every consent type is denied by default.
+       gtag.js is loaded by js/main.js only after the visitor accepts the cookie banner.
+       Same snippet as the other commercial pages. Keep in sync with CONSENT_VERSION in js/main.js. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+    (function () {
+      try {
+        var c = JSON.parse(localStorage.getItem('aam_consent') || 'null');
+        if (c && c.v === 1 && c.analytics === 'granted' && c.t > Date.now() - 31536000000) {
+          gtag('consent', 'update', {ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted'});
+        }
+      } catch (e) { /* storage blocked: stay denied */ }
+    })();
+    gtag('js', new Date());
+    gtag('config', 'G-T8SXT2JQ2D');
+  </script>
+</head>
+
+<!-- PHASE SWITCH: data-phase="prelaunch" | "launch" -->
+<body data-phase="prelaunch">
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="/assets/images/logo.png" alt="" class="brand-logo" />
+        <span class="brand-text">AI Architect Mastery<sup>™</sup></span>
+      </a>
+      <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/methodology/">The Methodology</a></li>
+          <li><a href="/courses/" aria-current="page">Courses</a></li>
+          <li><a href="/free-resources/">Resources</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="section docs-hero c9-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="breadcrumb">
+          <a href="/">Home</a><span class="breadcrumb-sep">›</span><a href="/courses/">Courses</a><span class="breadcrumb-sep">›</span>Mastering AI Driven Development, Module 1
+        </p>
+        <p class="c9-eyebrow"><span data-phase-show="prelaunch">Early access · free to watch</span><span data-phase-show="launch">Course · Module 1 available</span></p>
+        <h1 id="page-title"><span data-phase-show="prelaunch">Mastering AI Driven Development — Module&nbsp;1: free introduction</span><span data-phase-show="launch">Mastering AI Driven Development</span></h1>
+        <p class="byline">By <a href="/about/">Ari Vilkman</a>, AI Architect</p>
+
+        <!-- AT A GLANCE (moved into the hero: the module itself starts right below) -->
+        <ul class="c9-glance" aria-label="Module 1 at a glance">
+          <li><span class="k">Lessons</span><span class="v">4 lessons</span></li>
+          <li><span class="k">Video length</span><span class="v">About 30 minutes planned</span><span class="s">Final length confirmed on release</span></li>
+          <li><span class="k">Setup</span><span class="v">No setup needed</span></li>
+          <li><span class="k">Level</span><span class="v">Experienced developers</span></li>
+          <!-- PHASE: price/access wording -->
+          <li><span class="k">Access</span><span class="v" data-phase-show="prelaunch">Free to watch during the early-access period</span><span class="v" data-phase-show="launch">Lessons 1–2 as free previews; the full module in the course</span></li>
+          <li><span class="k">Pace</span><span class="v">Self-paced</span></li>
+        </ul>
+        <p class="c9-hero-note" data-phase-show="prelaunch">No account and no setup needed to watch. Your “watched” ticks are kept only in this browser.</p>
+
+        <div class="c9-hero-cta" data-phase-show="launch">
+          <!-- LAUNCH: CTA target is THINKIFIC_COURSE_URL in course.js (placeholder, not invented) -->
+          <a class="btn btn-primary" data-thinkific data-c9-loc="hero">Go to the course on Thinkific →</a>
+          <a class="btn btn-ghost" href="#curriculum">See the curriculum</a>
+        </div>
+
+        <div class="c9-resume" id="c9-resume" role="region" aria-label="Continue where you left off" hidden data-phase-show="prelaunch">
+          <p class="c9-resume-msg"></p>
+          <a class="btn btn-primary btn-small" href="#lesson-1">Continue</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. PLAYER + CURRICULUM (+ checkpoint): the module sits at the top of the page ============ -->
+    <section id="curriculum" class="section c9-module" aria-labelledby="curriculum-title">
+      <div class="container">
+        <h2 id="curriculum-title" class="c9-vh">Module 1: the four lessons</h2>
+        <p class="c9-section-sub">Watch in order.<span data-phase-show="prelaunch"> Every lesson ends with something to do now; the practice adds about 15 minutes of your own time outside the video.</span></p>
+        <!-- ARI-VERIFY IA07: "the first two lessons stay free to watch as previews on the course platform" depends on how
+             Thinkific previews really behave (Ari verifies before 4.12.). Same dependency in the FAQ ("Is Module 1 free?",
+             "What happens to this page when the course opens?"). -->
+        <p class="c9-notice" data-phase-show="prelaunch"><strong>Early-access period.</strong> These lessons play on this page while the course is being prepared. When the course opens, the videos on this page are replaced by the course page; the first two lessons stay free to watch as previews on the course platform. “Mark as watched” is saved only in this browser, on this device.</p>
+        <p class="c9-notice" data-phase-show="launch"><strong>Where the videos are.</strong> The lesson videos are available in the course on Thinkific. <!-- LAUNCH: the YouTube videos are made private; wording for open previews is confirmed with Marketing Assistant. --></p>
+
+        <div class="c9-layout">
+
+          <!-- Lesson navigation and progress: sticky strip (mobile/tablet) or sidebar (desktop) -->
+          <nav class="c9-nav" aria-label="Module 1 lessons">
+            <p class="c9-nav-head"><strong>Module 1</strong> <span id="c9-progress-text" data-phase-show="prelaunch">0 of 4 lessons watched</span></p>
+            <div class="c9-progress" role="progressbar" aria-label="Lessons watched" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-phase-show="prelaunch"><span class="c9-progress-bar"></span></div>
+            <!-- No minutes per lesson (PLAN §0.7). Real durations may return when the edited videos exist. -->
+            <ol class="c9-nav-list">
+              <li><a href="#lesson-1"><span class="n">1</span><span class="txt"><span class="title">Welcome: From Agent Output to a Defensible Decision<span class="c9-nav-done"></span></span><span class="t"></span></span><span class="tick" aria-hidden="true">✓</span></a></li>
+              <li><a href="#lesson-2"><span class="n">2</span><span class="txt"><span class="title">Inspect the Case Before Changing It<span class="c9-nav-done"></span></span><span class="t"></span></span><span class="tick" aria-hidden="true">✓</span></a></li>
+              <li><a href="#lesson-3"><span class="n">3</span><span class="txt"><span class="title">Three Views of One Method<span class="c9-nav-done"></span></span><span class="t"></span></span><span class="tick" aria-hidden="true">✓</span></a></li>
+              <li><a href="#lesson-4"><span class="n">4</span><span class="txt"><span class="title">Select Context and Write Your Pre-Delegation Brief<span class="c9-nav-done"></span></span><span class="t"></span></span><span class="tick" aria-hidden="true">✓</span></a></li>
+            </ol>
+            <ul class="c9-nav-extra">
+              <li><a href="#outcomes">What you will be able to do</a></li>
+              <li><a href="#audience">Who this is for</a></li>
+              <li><a href="#checkpoint"><span data-phase-show="prelaunch">Module checkpoint</span><span data-phase-show="launch">After Module 1</span></a></li>
+              <li><a href="#route">Your route</a></li>
+              <li><a href="#next-step">What happens next</a></li>
+            </ul>
+            <a class="c9-continue" href="#lesson-1" hidden data-phase-show="prelaunch">Continue where I left off</a>
+            <button type="button" class="c9-reset" hidden data-phase-show="prelaunch">Reset my progress</button>
+          </nav>
+
+          <div class="c9-lessons">
+
+            <!-- ======================= LESSON 1 ======================= -->
+            <!-- AVAILABILITY lesson 1: data-availability="available" | "soon" (see the note at the top of this file) -->
+            <article class="c9-lesson" id="lesson-1" data-availability="available" aria-labelledby="lesson-1-title">
+              <header>
+                <p class="c9-lesson-meta"><span class="c9-chip">Lesson 1 of 4</span><span class="c9-status" data-phase-show="prelaunch">Not watched yet</span></p>
+                <h3 id="lesson-1-title" tabindex="-1">Welcome: From Agent Output to a Defensible Decision</h3>
+              </header>
+
+              <div class="c9-player" data-phase-show="prelaunch">
+                <div class="c9-video">
+                  <button type="button" class="c9-facade" aria-label="Play lesson 1 video: Welcome: From Agent Output to a Defensible Decision">
+                    <img src="images/C009-M01-L01-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Welcome: From Agent Output to a Defensible Decision" />
+                    <span class="c9-play" aria-hidden="true">▶</span>
+                    <span class="c9-facade-note">Loads the video from YouTube (privacy-enhanced mode) when you click play.</span>
+                  </button>
+                </div>
+                <!-- VIDEO ID — lesson 1: the ONLY place this lesson's video is defined. To swap the
+                     video, change the href below (youtu.be/<11-character ID>). A data-placeholder
+                     attribute on the link would show a "Placeholder video" badge. -->
+                <p class="c9-fallback"><a class="c9-yt-link" href="https://youtu.be/TYw68Au9O3w" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="c9-vh"> (opens in a new tab)</span></a> if the player does not load or the picture is too small. <span class="c9-note-mobile">The video loads from YouTube (privacy-enhanced mode) when you click play.</span></p>
+              </div>
+              <div class="c9-soon" data-phase-show="prelaunch">
+                <img src="images/C009-M01-L01-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Welcome: From Agent Output to a Defensible Decision" />
+                <p>This lesson is not available yet. It will be added to this page, and the email list will hear when it is ready.</p>
+              </div>
+              <div class="c9-launch-note" data-phase-show="launch">
+                <p><strong>Free preview.</strong> This lesson plays in the course on Thinkific.</p>
+                <p><a class="btn btn-primary btn-small" data-thinkific data-c9-loc="lesson">Open the course →</a></p>
+              </div>
+
+              <div class="c9-body">
+                <p class="c9-learn"><strong>What you learn.</strong> State the course's bounded outcome and explain why a plausible completion claim is not acceptance.</p>
+
+                <div class="c9-do">
+                  <h4>Do this now</h4>
+                  <p>When the lesson asks “What would you check before accepting this?”, pause and write your answer down. Then watch how the lesson answers it.</p>
+                </div>
+                <p class="c9-recap"><strong>Recap.</strong> Output is not acceptance.</p>
+
+                <div class="c9-actions">
+                  <button type="button" class="btn btn-ghost btn-small c9-mark" aria-pressed="false" hidden data-phase-show="prelaunch">Mark as watched</button>
+                  <a class="btn btn-primary btn-small c9-next" href="#lesson-2">Next lesson: Inspect the Case Before Changing It →</a>
+                </div>
+
+                <details class="c9-details">
+                  <summary>Resources for this lesson</summary>
+                  <div class="c9-details-body">
+                    <!-- RESOURCES (lesson 1): see resources/README.md. One <li> per item.
+                         pending: <li class="c9-res is-pending"><span class="c9-res-title">Title</span> <span class="c9-res-meta">Available at launch</span></li>
+                         real:    <li class="c9-res"><a class="c9-res-title" href="resources/C009-M01-L01-….pdf">Title</a> <span class="c9-res-meta">PDF · 120 KB</span></li> -->
+                    <ul class="c9-resources">
+                      <li class="c9-res"><a class="c9-res-title" href="https://github.com/aiarchitectmastery/masteringaidrivendevelopment" target="_blank" rel="noopener noreferrer">Case repository on GitHub<span class="c9-vh"> (opens in a new tab)</span></a> <span class="c9-res-meta">External · MIT licence · synthetic data</span></li>
+                    </ul>
+                  </div>
+                </details>
+
+                <details class="c9-details" data-c9-deeper="1">
+                  <summary>Go deeper: trusted external sources</summary>
+                  <div class="c9-details-body">
+                    <p class="c9-ext-label">External sources are not AI Architect Mastery material. Links checked 2026-12-01.</p>
+                    <!-- GO DEEPER (lesson 1): one <li> per source; one-line “why”. Verify every URL before adding it. -->
+                    <ul class="c9-links">
+                      <li><span class="c9-tag">External source</span><a href="https://docs.github.com/en/pull-requests/reference/status-checks" target="_blank" rel="noopener noreferrer">GitHub Docs: Status checks<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">GitHub's description of what a status check reports and how it helps reviewers judge whether a pull request is ready to merge.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://google.github.io/eng-practices/review/reviewer/standard.html" target="_blank" rel="noopener noreferrer">Google Engineering Practices: The Standard of Code Review<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">Google's published standard for code review: the reviewer owns the approval, and technical facts and data decide. Written for human-authored changes and code health, not for agent output.</span></li>
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/bugs-and-evidence.html" target="_blank" rel="noopener noreferrer">Bugs and evidence: why plausible is not enough<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">Our reference page on comparing observed behavior with requirements instead of trusting agent confidence. It goes beyond Module 1.</span></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- ======================= LESSON 2 ======================= -->
+            <!-- AVAILABILITY lesson 2: data-availability="available" | "soon" -->
+            <article class="c9-lesson" id="lesson-2" data-availability="available" aria-labelledby="lesson-2-title">
+              <header>
+                <p class="c9-lesson-meta"><span class="c9-chip">Lesson 2 of 4</span><span class="c9-status" data-phase-show="prelaunch">Not watched yet</span></p>
+                <h3 id="lesson-2-title" tabindex="-1">Inspect the Case Before Changing It</h3>
+              </header>
+
+              <div class="c9-player" data-phase-show="prelaunch">
+                <div class="c9-video">
+                  <button type="button" class="c9-facade" aria-label="Play lesson 2 video: Inspect the Case Before Changing It">
+                    <img src="images/C009-M01-L02-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Inspect the Case Before Changing It" />
+                    <span class="c9-play" aria-hidden="true">▶</span>
+                    <span class="c9-facade-note">Loads the video from YouTube (privacy-enhanced mode) when you click play.</span>
+                  </button>
+                </div>
+                <!-- VIDEO ID — lesson 2: the ONLY place this lesson's video is defined (see lesson 1 note). -->
+                <p class="c9-fallback"><a class="c9-yt-link" href="https://youtu.be/1LeyN41fbkg" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="c9-vh"> (opens in a new tab)</span></a> if the player does not load or the picture is too small. <span class="c9-note-mobile">The video loads from YouTube (privacy-enhanced mode) when you click play.</span></p>
+              </div>
+              <div class="c9-soon" data-phase-show="prelaunch">
+                <img src="images/C009-M01-L02-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Inspect the Case Before Changing It" />
+                <p>This lesson is not available yet. It will be added to this page, and the email list will hear when it is ready.</p>
+              </div>
+              <div class="c9-launch-note" data-phase-show="launch">
+                <p><strong>Free preview.</strong> This lesson plays in the course on Thinkific.</p>
+                <p><a class="btn btn-primary btn-small" data-thinkific data-c9-loc="lesson">Open the course →</a></p>
+              </div>
+
+              <div class="c9-body">
+                <p class="c9-learn"><strong>What you learn.</strong> Before any agent is involved, identify the baseline: the snapshot, the current behavior, the existing tests and what the green check covers. Then name the requested change and the behavior that must be preserved. The case is a small Java/Spring Boot API of <em>application records</em>: domain data, not the methodology's Work Items.</p>
+
+                <div class="c9-do">
+                  <h4>Do this now</h4>
+                  <p>Note down three things: the baseline tag, one behavior that already exists, and one thing the green check does not cover.</p>
+                </div>
+                <p class="c9-recap"><strong>Recap.</strong> Inspect before you assign. A baseline is evidence of what <em>is</em>, not of what <em>should be</em>.</p>
+
+                <div class="c9-actions">
+                  <button type="button" class="btn btn-ghost btn-small c9-mark" aria-pressed="false" hidden data-phase-show="prelaunch">Mark as watched</button>
+                  <a class="btn btn-primary btn-small c9-next" href="#lesson-3">Next lesson: Three Views of One Method →</a>
+                </div>
+
+                <details class="c9-details">
+                  <summary>Resources for this lesson</summary>
+                  <div class="c9-details-body">
+                    <!-- RESOURCES (lesson 2): see resources/README.md. -->
+                    <ul class="c9-resources">
+                      <li class="c9-res is-pending"><span class="c9-res-title">Case guide</span> <span class="c9-res-meta">Available at launch</span></li>
+                      <li class="c9-res"><a class="c9-res-title" href="https://github.com/aiarchitectmastery/masteringaidrivendevelopment" target="_blank" rel="noopener noreferrer">Case repository on GitHub<span class="c9-vh"> (opens in a new tab)</span></a> <span class="c9-res-meta">External · MIT licence · synthetic data</span></li>
+                    </ul>
+                  </div>
+                </details>
+
+                <details class="c9-details" data-c9-deeper="2">
+                  <summary>Go deeper: trusted external sources</summary>
+                  <div class="c9-details-body">
+                    <p class="c9-ext-label">External sources are not AI Architect Mastery material. Links checked 2026-12-01.</p>
+                    <!-- GO DEEPER (lesson 2) -->
+                    <ul class="c9-links">
+                      <li><span class="c9-tag">External source</span><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues" target="_blank" rel="noopener noreferrer">GitHub Docs: About issues<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">GitHub's definition of Issues: a place to track ideas, feedback, tasks or bugs.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://docs.github.com/en/actions/get-started/understand-github-actions" target="_blank" rel="noopener noreferrer">GitHub Docs: Understanding GitHub Actions<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">How a workflow runs build and test steps when an event such as a pull request occurs: the check you see turn green.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://git-scm.com/book/en/v2/Git-Basics-Tagging" target="_blank" rel="noopener noreferrer">Pro Git: Git Basics, Tagging<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">How a tag marks one specific point in a repository's history, which is how a snapshot can be named.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://martinfowler.com/articles/continuousIntegration.html" target="_blank" rel="noopener noreferrer">martinfowler.com: Continuous Integration<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">A worked example of running the build and tests on the current mainline before changing anything, so you know the starting state. Long article; the opening section is the relevant one.</span></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- ======================= LESSON 3 ======================= -->
+            <!-- AVAILABILITY lesson 3: data-availability="available" | "soon" -->
+            <article class="c9-lesson" id="lesson-3" data-availability="available" aria-labelledby="lesson-3-title">
+              <header>
+                <p class="c9-lesson-meta"><span class="c9-chip">Lesson 3 of 4</span><span class="c9-status" data-phase-show="prelaunch">Not watched yet</span></p>
+                <h3 id="lesson-3-title" tabindex="-1">Three Views of One Method</h3>
+              </header>
+
+              <div class="c9-player" data-phase-show="prelaunch">
+                <div class="c9-video">
+                  <button type="button" class="c9-facade" aria-label="Play lesson 3 video: Three Views of One Method">
+                    <img src="images/C009-M01-L03-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Three Views of One Method" />
+                    <span class="c9-play" aria-hidden="true">▶</span>
+                    <span class="c9-facade-note">Loads the video from YouTube (privacy-enhanced mode) when you click play.</span>
+                  </button>
+                </div>
+                <!-- VIDEO ID — lesson 3: the ONLY place this lesson's video is defined (see lesson 1 note). -->
+                <p class="c9-fallback"><a class="c9-yt-link" href="https://youtu.be/GD3h22I9NU4" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="c9-vh"> (opens in a new tab)</span></a> if the player does not load or the picture is too small. <span class="c9-note-mobile">The video loads from YouTube (privacy-enhanced mode) when you click play.</span></p>
+              </div>
+              <div class="c9-soon" data-phase-show="prelaunch">
+                <img src="images/C009-M01-L03-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Three Views of One Method" />
+                <p>This lesson is not available yet. It will be added to this page, and the email list will hear when it is ready.</p>
+              </div>
+              <div class="c9-launch-note" data-phase-show="launch">
+                <p><strong>In the course.</strong> This lesson plays in the course on Thinkific.</p>
+                <p><a class="btn btn-primary btn-small" data-thinkific data-c9-loc="lesson">Open the course →</a></p>
+              </div>
+
+              <div class="c9-body">
+                <p class="c9-learn"><strong>What you learn.</strong> Explain the three learner-facing levels (responsibility, operating method and concrete workflow) and place the case's existing artifacts on them, without adding phases to the Core and without reading the operating method as a one-to-one map of the Core.</p>
+
+                <div class="c9-do">
+                  <h4>Do this now</h4>
+                  <p>Sketch the three levels on paper or in a note. Place the case's artifacts on them and add one checkpoint decision.</p>
+                </div>
+                <p class="c9-recap"><strong>Recap.</strong> Three views, one unchanged Core.</p>
+
+                <div class="c9-actions">
+                  <button type="button" class="btn btn-ghost btn-small c9-mark" aria-pressed="false" hidden data-phase-show="prelaunch">Mark as watched</button>
+                  <a class="btn btn-primary btn-small c9-next" href="#lesson-4">Next lesson: Select Context and Write Your Pre-Delegation Brief →</a>
+                </div>
+
+                <details class="c9-details">
+                  <summary>Resources for this lesson</summary>
+                  <div class="c9-details-body">
+                    <!-- RESOURCES (lesson 3): see resources/README.md. -->
+                    <ul class="c9-resources">
+                      <li class="c9-res is-pending"><span class="c9-res-title">Working-model reference: the three levels, the Core and the checkpoint decisions</span> <span class="c9-res-meta">Available at launch</span></li>
+                      <li class="c9-res"><a class="c9-res-title" href="https://github.com/aiarchitectmastery/masteringaidrivendevelopment" target="_blank" rel="noopener noreferrer">Case repository on GitHub<span class="c9-vh"> (opens in a new tab)</span></a> <span class="c9-res-meta">External · MIT licence · synthetic data</span></li>
+                    </ul>
+                  </div>
+                </details>
+
+                <!-- DP2 option B: Go deeper (lesson 3) is early-access only; not shown in the launch phase. -->
+                <details class="c9-details" data-c9-deeper="3" data-phase-show="prelaunch">
+                  <summary>Go deeper: AI Architect Mastery methodology reference</summary>
+                  <div class="c9-details-body">
+                    <p class="c9-ext-label">These pages are AI Architect Mastery's own definitions, not external sources. They describe the same method in their own words; the three “levels” are this course's way of teaching it. Links checked 2026-12-01.</p>
+                    <!-- GO DEEPER (lesson 3): methodology pages hold the master definitions. -->
+                    <ul class="c9-links">
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/human-led-model.html" target="_blank" rel="noopener noreferrer">Human as Architect, AI as Builder<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">The responsibility principle behind Level 1: the architect owns intent, delegation boundaries and acceptance.</span></li>
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/define-delegate-build-verify.html" target="_blank" rel="noopener noreferrer">Recurring activities: define, delegate, build and verify<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">The recurring activities behind Level 2, inside the one canonical workflow. They are not extra phases.</span></li>
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/" target="_blank" rel="noopener noreferrer">AI Driven Development Methodology<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">The unchanged Core behind Level 3, PRD → PLAN → TASK → IMPLEMENTATION, with one page per phase.</span></li>
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/implementation-checkpoint.html" target="_blank" rel="noopener noreferrer">The human implementation checkpoint<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">The five decisions: accept, revise, reject, reassign or return.</span></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- ======================= LESSON 4 ======================= -->
+            <!-- AVAILABILITY lesson 4: data-availability="available" | "soon" -->
+            <article class="c9-lesson" id="lesson-4" data-availability="available" aria-labelledby="lesson-4-title">
+              <header>
+                <p class="c9-lesson-meta"><span class="c9-chip">Lesson 4 of 4</span><span class="c9-status" data-phase-show="prelaunch">Not watched yet</span></p>
+                <h3 id="lesson-4-title" tabindex="-1">Select Context and Write Your Pre-Delegation Brief</h3>
+              </header>
+
+              <div class="c9-player" data-phase-show="prelaunch">
+                <div class="c9-video">
+                  <button type="button" class="c9-facade" aria-label="Play lesson 4 video: Select Context and Write Your Pre-Delegation Brief">
+                    <img src="images/C009-M01-L04-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Select Context and Write Your Pre-Delegation Brief" />
+                    <span class="c9-play" aria-hidden="true">▶</span>
+                    <span class="c9-facade-note">Loads the video from YouTube (privacy-enhanced mode) when you click play.</span>
+                  </button>
+                </div>
+                <!-- VIDEO ID — lesson 4: the ONLY place this lesson's video is defined (see lesson 1 note). -->
+                <p class="c9-fallback"><a class="c9-yt-link" href="https://youtu.be/XKAAnwXgvbM" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="c9-vh"> (opens in a new tab)</span></a> if the player does not load or the picture is too small. <span class="c9-note-mobile">The video loads from YouTube (privacy-enhanced mode) when you click play.</span></p>
+              </div>
+              <div class="c9-soon" data-phase-show="prelaunch">
+                <img src="images/C009-M01-L04-cover.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Lesson cover: Mastering AI Driven Development, Module 1, Select Context and Write Your Pre-Delegation Brief" />
+                <p>This lesson is not available yet. It will be added to this page, and the email list will hear when it is ready.</p>
+              </div>
+              <div class="c9-launch-note" data-phase-show="launch">
+                <p><strong>In the course.</strong> This lesson plays in the course on Thinkific.</p>
+                <p><a class="btn btn-primary btn-small" data-thinkific data-c9-loc="lesson">Open the course →</a></p>
+              </div>
+
+              <div class="c9-body">
+                <p class="c9-learn"><strong>What you learn.</strong> Find repository artifacts by purpose (guidance, checks, work products, documentation, source and tests), select relevant context with reasons, and assemble a Pre-Delegation Brief for the case and for your own next change.</p>
+
+                <!-- DP2 option B (Ari, 2026-12-06): in the launch phase the L04 "Do this now", recap detail and the
+                     actions row (Next leads to the self-check) are not shown; the early-access view is unchanged. -->
+                <div class="c9-do" data-phase-show="prelaunch">
+                  <h4>Do this now</h4>
+                  <p>When the lesson asks you to pause, pick your next real change and fill in the brief for it (about 15 minutes, outside the video time). Then work through the self-check below.</p>
+                </div>
+                <p class="c9-recap" data-phase-show="prelaunch"><strong>Recap.</strong> Select context, do not dump it. The brief states the intent, a criterion that could reject a plausible result, the baseline evidence, the selected context with what is included and excluded and why, the evidence required before acceptance, and who decides and when to stop.</p>
+
+                <div class="c9-actions" data-phase-show="prelaunch">
+                  <button type="button" class="btn btn-ghost btn-small c9-mark" aria-pressed="false" hidden data-phase-show="prelaunch">Mark as watched</button>
+                  <a class="btn btn-primary btn-small c9-next" href="#checkpoint">Next: the Module 1 self-check →</a>
+                </div>
+
+                <details class="c9-details">
+                  <summary>Resources for this lesson</summary>
+                  <div class="c9-details-body">
+                    <!-- RESOURCES (lesson 4): see resources/README.md. -->
+                    <ul class="c9-resources">
+                      <li class="c9-res is-pending"><span class="c9-res-title">Pre-Delegation Brief: template and worked example</span> <span class="c9-res-meta">Available at launch</span></li>
+                      <li class="c9-res"><a class="c9-res-title" href="https://github.com/aiarchitectmastery/masteringaidrivendevelopment" target="_blank" rel="noopener noreferrer">Case repository on GitHub<span class="c9-vh"> (opens in a new tab)</span></a> <span class="c9-res-meta">External · MIT licence · synthetic data</span></li>
+                    </ul>
+                  </div>
+                </details>
+
+                <!-- DP2 option B: Go deeper (lesson 4) is early-access only; not shown in the launch phase. -->
+                <details class="c9-details" data-c9-deeper="4" data-phase-show="prelaunch">
+                  <summary>Go deeper: trusted sources</summary>
+                  <div class="c9-details-body">
+                    <p class="c9-ext-label">Sources marked “External source” are not AI Architect Mastery material. Links checked 2026-12-01.</p>
+                    <!-- GO DEEPER (lesson 4) -->
+                    <ul class="c9-links">
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/context-and-harness.html" target="_blank" rel="noopener noreferrer">Selected context and the Agent Harness<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">Our reference page on selecting relevant context and on instructions, tools, permissions and boundaries. It goes beyond Module 1.</span></li>
+                      <li><span class="c9-tag">AI Architect Mastery reference</span><a href="/methodology/acceptance-criteria.html" target="_blank" rel="noopener noreferrer">Acceptance criteria: make intent testable<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">Observable outcomes and evidence that let a human reject an incorrect result.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://martinfowler.com/bliki/GivenWhenThen.html" target="_blank" rel="noopener noreferrer">martinfowler.com: Given When Then<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">A compact way to state expected behavior as a starting state, an action and an expected result, a model for a criterion that can fail. One notation among others; the course does not require it.</span></li>
+                      <li><span class="c9-tag">External source</span><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md<span class="c9-vh"> (opens in a new tab)</span></a><span class="why">An open format for writing project guidance for coding agents, one example of the “written guidance” kind of repository artifact. Read it for what the file is for; what any particular agent does with it is something you verify, not assume.</span></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- ======================= CHECKPOINT ======================= -->
+            <section id="checkpoint" aria-labelledby="checkpoint-title" class="c9-card">
+              <div class="c9-complete" id="c9-complete" hidden data-phase-show="prelaunch">
+                <h3 id="c9-complete-title">All four lessons watched</h3>
+                <p id="c9-complete-text">You have watched all four lessons. Work through the self-check below, then write the brief for your next real change.</p>
+                <p><a class="btn btn-primary btn-small" href="#next-step">What happens next →</a></p>
+              </div>
+              <!-- DP2 option B (Ari, 2026-12-06): the self-check (intro and tick list) is early-access only.
+                   In the launch phase only the closing blocks below remain, under the heading "After Module 1"
+                   (new launch-only wording, flagged for Marketing review). -->
+              <h2 id="checkpoint-title"><span data-phase-show="prelaunch">Module 1 checkpoint: a self-check</span><span data-phase-show="launch">After Module 1</span></h2>
+              <p data-phase-show="prelaunch">This self-check is not graded. What you tick is not saved or sent anywhere. It is the course's checkpoint; it is not a Human Checkpoint, the point where you decide to accept, revise, reject, reassign or return work. I can…</p>
+              <fieldset class="c9-check" data-phase-show="prelaunch">
+                <legend>Tick what you can do now</legend>
+                <ol>
+                  <li><label><input type="checkbox" /><span>…say who decides intent, boundary and acceptance in my brief, and that the agent decides none of these.<span class="fix">If not yet: <a href="#lesson-3">Lesson 3</a></span></span></label></li>
+                  <li><label><input type="checkbox" /><span>…name the four Core phases without adding <code>idea</code> or <code>evidence</code> as phases.<span class="fix">If not yet: <a href="#lesson-3">Lesson 3</a></span></span></label></li>
+                  <li><label><input type="checkbox" /><span>…explain why neither the 409 response in Lesson 1 (the rejected request) nor the green check in Lesson 2 justified acceptance.<span class="fix">If not yet: <a href="#lesson-1">Lesson 1</a> and <a href="#lesson-2">Lesson 2</a></span></span></label></li>
+                  <li><label><input type="checkbox" /><span>…name one included and one excluded context item, each with a reason.<span class="fix">If not yet: <a href="#lesson-4">Lesson 4</a></span></span></label></li>
+                  <li><label><input type="checkbox" /><span>…point to a criterion in my brief that could reject a plausible but wrong result.<span class="fix">If not yet: <a href="#lesson-4">Lesson 4</a></span></span></label></li>
+                </ol>
+              </fieldset>
+
+              <div class="c9-two">
+                <div>
+                  <h3>What you can do now</h3>
+                  <ul class="check-list">
+                    <li>Use the brief with any AI coding tool on your next change.</li>
+                    <li>Refuse a result whose only evidence is a claim, a status code or a green check.</li>
+                    <li>Tell the agent where to stop.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>An honest limit</h3>
+                  <p>The brief does not yet give you a reviewed PRD and plan, a bounded assignment to an AI coding agent with defined and checked permissions and stop conditions, a review of the pull request and its checks, or a recovery route when a requirement turns out to be missing. Those are Modules 2–6.</p>
+                </div>
+              </div>
+              <h3>Bridge to Module 2</h3>
+              <p>Your brief is already usable. Its weakest point is usually the criterion and the plan behind it. Module 2 takes this same case and turns the brief into a short PRD and a reviewed plan, so the criterion can reject a plausible but wrong result before any agent writes code. The planned target date is shown in <a href="#route">your route</a>, further down this page.</p>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. OUTCOMES (below the module; linked from the module menu) ============ -->
+    <section id="outcomes" class="section section-alt" aria-labelledby="outcomes-title">
+      <div class="container">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+        <h2 id="outcomes-title">What you will be able to do after Module 1</h2>
+        <p class="c9-section-sub">Four outcomes, each one usable on your next real change:</p>
+        <ul class="c9-outcomes">
+          <li><strong>Say who decides what when an AI agent does the work.</strong><span>The human owns intent, boundaries, the evaluation of evidence and the decision (Human as Architect → AI as Builder). You can place that on three levels and on the unchanged Core: PRD → PLAN → TASK → IMPLEMENTATION; lowercase <code>idea</code> and <code>evidence</code> mark its boundaries, they are not phases.</span></li>
+          <li><strong>Tell a completion claim apart from evidence.</strong><span>A completion note, a status code or a green check is evidence of something specific. None of them is acceptance.</span></li>
+          <li><strong>Inspect a baseline before you change it.</strong><span>Identify the snapshot, the current behavior, the existing tests and what the green check does and does not cover.</span></li>
+          <li><strong>Write a one-page Pre-Delegation Brief for your own change.</strong><span>Intent, a criterion that could reject a plausible result, baseline evidence, selected context, the evidence required before acceptance, and who decides and when work must stop.</span></li>
+        </ul>
+        <p class="c9-promise">The aim is one change done well. This is not production certification and not autonomous delivery.</p>
+        <div class="callout callout-tip">
+          <strong>A complete working model.</strong> Module 1 gives you a usable working model and a one-page brief that you can apply on your own. It is the first of six modules; the course continues with Modules 2–6, as shown in <a href="#route">your route</a>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. WHO IT IS FOR ============ -->
+    <section id="audience" class="section c9-audience" aria-labelledby="audience-title">
+      <div class="container">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+        <h2 id="audience-title">Who this is for, and who it is not for</h2>
+        <div class="two-col">
+          <div>
+            <h3>This is for you if</h3>
+            <ul class="check-list">
+              <li>You are an experienced developer who already uses AI coding tools.</li>
+              <li>You have seen an agent report “done” and want a dependable way to decide whether to accept the result.</li>
+              <li>You review code, read tests and diffs, and want to stay the one who decides.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>This is not for</h3>
+            <ul class="x-list">
+              <li>Beginners to programming.</li>
+              <li>No-code builders.</li>
+              <li>Anyone looking for prompt tricks.</li>
+              <li>People preparing for a certification exam. See the <a href="/gh-300/">free GH-300 study guide</a> instead.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="c9-prereq">
+          <h3>Prerequisites</h3>
+          <p><!-- PREREQUISITE LINE: neutral wording (decision D-07; IQ06 open). Marketing Assistant and Ari confirm the final text. -->
+            Module 1 needs no setup. Comfort with Git, code review and reading tests and diffs helps, and Java literacy helps because the case is a small Java application.
+            Hands-on work from Module 3 uses a GitHub account and an AI coding agent in a GitHub repository; the exact account and plan requirements, and their costs, are listed on the course page before that module is released.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. ROUTE ============ -->
+    <section id="route" class="section section-alt" aria-labelledby="route-title">
+      <div class="container">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+        <h2 id="route-title">Your route: six modules, one working model</h2>
+        <div class="callout">
+          <p><strong>Module 1 is available now. Modules 2–6 are coming.</strong> They are planned and will be released one at a time on the target dates shown below. The full course will be published by <time datetime="2027-02-28">28 February 2027</time>. Target dates are planned and may be updated; any change will be announced here and by email. Module content may be refined based on testing and <span data-phase-show="prelaunch">learner</span><span data-phase-show="launch">founding-member</span> feedback; the outcomes below describe what each module is planned to cover.</p>
+        </div>
+        <ol class="c9-route">
+          <li class="is-available">
+            <span class="m">Module 1</span>
+            <h3>Establish the Human-Led Working Model</h3>
+            <span class="st"><span data-phase-show="prelaunch">Available — free to watch on this page</span><span data-phase-show="launch">Available</span></span>
+            <p class="o">Explain who decides what when an AI agent does the work, tell an agent's “done” apart from evidence, and prepare a Pre-Delegation Brief for your next change.</p>
+          </li>
+          <li>
+            <span class="m">Module 2</span>
+            <h3>Define Intent and Plan the Change</h3>
+            <span class="st is-coming">Coming — planned target date <time datetime="2027-01-25">25 January 2027</time> (may be updated)</span>
+            <p class="o">Turn a request into a short PRD with acceptance criteria that can reject a plausible but wrong result, and review the plan before any agent writes code.</p>
+          </li>
+          <li>
+            <span class="m">Module 3</span>
+            <h3>Delegate Bounded Work to an AI Agent</h3>
+            <span class="st is-coming">Coming — planned target date <time datetime="2027-02-01">1 February 2027</time> (may be updated)</span>
+            <p class="o">Write a bounded Work Item with the right context, permissions and stop conditions, and hand it to an AI coding agent working in a GitHub repository.</p>
+          </li>
+          <li>
+            <span class="m">Module 4</span>
+            <h3>Build, Verify, and Decide</h3>
+            <span class="st is-coming">Coming — planned target date <time datetime="2027-02-08">8 February 2027</time> (may be updated)</span>
+            <p class="o">Review the agent's pull request against your criteria using the diff, tests and automated checks; catch a plausible failure; and make a decision you can defend.</p>
+          </li>
+          <li>
+            <span class="m">Module 5</span>
+            <h3>Diagnose Uncertainty and Return</h3>
+            <span class="st is-coming">Coming — planned target date <time datetime="2027-02-15">15 February 2027</time> (may be updated)</span>
+            <p class="o">Tell a known defect from a missing requirement, return to the right artifact, and revalidate the work that depended on it.</p>
+          </li>
+          <li>
+            <span class="m">Module 6</span>
+            <h3>Transfer and Consolidate</h3>
+            <span class="st is-coming">Coming — planned target date <time datetime="2027-02-22">22 February 2027</time> (may be updated)</span>
+            <p class="o">Map the method to your own stack, team and tools without assuming identical features, and plan your next bounded change.</p>
+          </li>
+        </ol>
+        <p class="note small">About 3 hours of video planned for the whole course; final length confirmed when the course is complete. The method behind it is documented in the <a href="/methodology/">AI Driven Development Methodology reference</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. NEXT STEP ============ -->
+    <section id="next-step" class="section" aria-labelledby="next-step-title">
+      <div class="container c9-next-step">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+        <!-- MARKETING-REVIEW (13c W7–W9): wording from the 13c report. D-08 (founding end wording) is DECIDED
+             (Ari, 2026-12-06) and sits in the launch-phase node below; [[LR16 TERMS LINE]] stays a placeholder.
+             No price figure, no normal-price reference, no struck-through price, no countdown. -->
+        <h2 id="next-step-title"><span data-phase-show="prelaunch">What happens next</span><span data-phase-show="launch">Your next step</span></h2>
+        <div data-phase-show="prelaunch">
+          <p>If you came here from our email, you are already on the list. The founding-member details and the release announcements for Modules 2–6 reach you there.</p>
+          <p>Forwarded this page by a colleague? Join the list to receive the same emails.</p>
+          <!-- ARI-VERIFY form label: check the real MailerLite option label (homepage: "Founding price"; K009 card: "C009 early access")
+               before adding a "tick …" hint here. Until then the line below stays neutral. -->
+          <p class="c9-review-note">The sign-up form is on the home page.</p>
+          <!-- Optional, only when the feedback survey exists (Ari/Publisher): "Tell us what to improve: [[FEEDBACK-SURVEY-URL]]" -->
+        </div>
+        <div data-phase-show="launch">
+          <p>Mastering AI Driven Development is open. Module 1 is available now; Modules 2–6 are coming on the planned target dates in your route, which may be updated.</p>
+          <p>Founding price until 27 January 2027, or until the first 100 founding members have joined, whichever comes first.</p>
+          <p>[[LR16 TERMS LINE]]</p>
+        </div>
+        <div class="course-cta">
+          <a class="btn btn-primary" data-thinkific data-c9-loc="next_step" data-phase-show="launch">Go to the course on Thinkific →</a>
+          <!-- Existing list-sign-up pattern (homepage #contact). Internal link: no UTM on internal links (UTM policy). -->
+          <a class="btn btn-ghost" href="/#contact" data-c9-list="next_step">Join the list →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8a. INSTRUCTOR ============ -->
+    <section id="instructor" class="section section-alt c9-instructor" aria-labelledby="instructor-title">
+      <div class="container">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+      </div>
+      <div class="container instructor-inner">
+        <div class="instructor-photo">
+          <img src="images/instructor-ari-400.webp" alt="AI Architect Ari (Ari Vilkman), founder of AI Architect Mastery" width="400" height="400" loading="lazy" decoding="async" />
+        </div>
+        <div class="instructor-text">
+          <h2 id="instructor-title" class="section-title">About the instructor</h2>
+          <p class="instructor-role">Ari Vilkman, AI Architect</p>
+          <p>I'm <a href="https://www.linkedin.com/in/arivilkman/" rel="noopener noreferrer">Ari Vilkman</a>, an AI Architect with 25+ years in IT and hundreds of real-world projects. I founded AI Architect Mastery to teach how to build software with AI agents while humans own the decisions.</p>
+          <p><a href="/about/" class="text-link">More about Ari Vilkman →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8b. FAQ ============ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container c9-faq">
+        <p class="c9-return"><a class="btn btn-ghost btn-small" href="#lesson-1" data-c9-return>← Back to Module 1</a></p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <!-- MARKETING-REVIEW (13c W12–W15): FAQ copy. Each answer uses only PLAN facts.
+             Q1 follows the 13b F4 wording (no "paid AI subscription" sentence, no product name); 13c W12 kept that sentence. -->
+        <details class="c9-details" data-faq-key="tools">
+          <summary>Do I need a particular AI coding tool to take Module 1?</summary>
+          <div class="c9-details-body"><p>No. Module 1 needs no setup, and the brief works with whichever AI coding tool you already use. Hands-on work from Module 3 uses a GitHub account and an AI coding agent in a GitHub repository; the exact requirements and their costs are listed on the course page before that module is released.</p></div>
+        </details>
+        <details class="c9-details" data-faq-key="length">
+          <summary>How long does Module 1 take?</summary>
+          <div class="c9-details-body"><p>About 30 minutes of video are planned; the final length is confirmed on release. The “Do this now” steps add roughly 15 minutes of your own practice time, outside the video.</p></div>
+        </details>
+        <!-- ARI-VERIFY IA07: preview wording below depends on Thinkific preview behaviour. -->
+        <details class="c9-details" data-faq-key="free">
+          <summary>Is Module 1 free?</summary>
+          <div class="c9-details-body">
+            <p data-phase-show="prelaunch">Yes, during the early-access period: all four lessons are free to watch on this page. When the course opens, the first two lessons stay free as previews and the full module is part of the course. Details are sent by email.</p>
+            <p data-phase-show="launch">Lessons 1–2 are free previews. The full module is part of the course on Thinkific.</p>
+          </div>
+        </details>
+        <details class="c9-details" data-faq-key="modules">
+          <summary>Will Modules 2–6 exist?</summary>
+          <div class="c9-details-body"><p>They are planned and coming. They will be released one at a time, with the full course published by 28 February 2027. The target dates in <a href="#route">your route</a> are planned and may be updated; any change is announced here and by email.</p></div>
+        </details>
+        <details class="c9-details" data-faq-key="alone">
+          <summary>What do I get from Module 1 alone?</summary>
+          <div class="c9-details-body"><p>A complete, usable working model and a one-page Pre-Delegation Brief for your next real change, with any AI coding tool. Module 1 does not yet give you a reviewed PRD and plan, a bounded assignment to an AI coding agent, a pull-request review or a recovery route. Those are Modules 2–6.</p></div>
+        </details>
+        <!-- ARI-VERIFY IA07: delete this whole question at the launch switch (prelaunch-only). -->
+        <details class="c9-details" data-faq-key="after_launch" data-phase-show="prelaunch">
+          <summary>What happens to this page when the course opens?</summary>
+          <div class="c9-details-body"><p>The videos on this page are replaced by the course page, and the first two lessons stay free to watch as previews on the course platform. Your “watched” ticks are kept only in this browser, so they do not carry over. The email that brought you here explains this too.</p></div>
+        </details>
+        <details class="c9-details" data-faq-key="progress">
+          <summary>Where is my progress stored?</summary>
+          <div class="c9-details-body"><p>Only in your own browser, on your device, so the page can remember which lessons you marked as watched and where you stopped. Nothing is sent to us, and you can clear it with “Reset my progress” in the lesson list.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <p id="c9-live" class="c9-vh" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- ============ 8c. FOOTER (shared) ============ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <ul class="footer-links" aria-label="Social and contact links">
+        <li><a href="https://www.linkedin.com/in/arivilkman/" rel="noopener" data-track="social-linkedin">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@AIArchitectMastery" rel="noopener" data-track="social-youtube">YouTube</a></li>
+        <li><a href="https://www.instagram.com/ai_architect_ari" rel="noopener" data-track="social-instagram">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@ai_architect_ari" rel="noopener" data-track="social-tiktok">TikTok</a></li>
+        <li><a href="mailto:info@aiarchitectmastery.com" data-track="contact-email">info@aiarchitectmastery.com</a></li>
+        <li><a href="/free-resources/">Free resources</a></li>
+      </ul>
+      <p>&copy; <span id="year">2026</span> AI Architect Mastery™ · Sister brand of <a href="https://dataintegrationmastery.com/" rel="noopener">Data Integration Mastery™</a></p>
+    </div>
+  </footer>
+
+  <script src="../../js/main.js" defer></script>
+  <script src="course.js" defer></script>
+</body>
+</html>

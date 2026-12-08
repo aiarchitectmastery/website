@@ -68,6 +68,9 @@ CORE_VIDEOS = {
     "methodology/implementation.html": "NuDzn_Osu7c",
 }
 PRIMARY_PATHS = ["methodology/index.html", *CORE_VIDEOS]
+# Registry page_type for a live page that Ari has approved as hidden: noindex,
+# out of the sitemap, no inbound links required. The page itself must say noindex.
+HIDDEN_PAGE_TYPE = "hidden-beta-page"
 # Web v2 PRD ID-04: content pages whose JSON-LD author must be the one Person
 # @id. Active only when the registry sets policies.content_author_id.
 CONTENT_PAGE_PREFIXES = ("methodology/", "gh-300/", "agent-workflow/",
@@ -466,6 +469,7 @@ class Checker:
         self.graph = defaultdict(set)
         self.sitemap_entries = defaultdict(list)
         self.stubs = {}
+        self.hidden = set()
         self.archive_inventory = {}
         self.public = registry.get("contract_kind") == "aam-public-check"
         self.origin = registry.get("origin", "").rstrip("/")
@@ -743,19 +747,25 @@ class Checker:
             self.finding("DISC-06", "broken-fragment", path, {"reference": ref, "kind": kind}, "existing target ID")
         return dest
 
+    @staticmethod
+    def is_hidden_record(record):
+        """A registered live page that is deliberately unlinked and noindex (e.g. a feature still in beta)."""
+        return record.get("indexing_intent") == "noindex" and record.get("page_type") == HIDDEN_PAGE_TYPE
+
     def redirect_stub(self, path, page):
         """Return the target URL when `path` is a declared redirect stub, else None.
 
         A stub is registered with indexing_intent "noindex", answers with an
         immediate meta refresh and names the same registered indexable page as
-        its canonical. It stays out of the sitemap and may be unlinked
+        its canonical (or a registered hidden page, see HIDDEN_PAGE_TYPE). It
+        stays out of the sitemap and may be unlinked
         (GitHub Pages has no server-side 301). Any other combination keeps the
         normal self-canonical rules, so a mistyped stub still fails strict.
         """
         if self.records.get(path, {}).get("indexing_intent") != "noindex":
             return None
         indexable = {r.get("preferred_url") for r in self.records.values()
-                     if r.get("indexing_intent") == "index"}
+                     if r.get("indexing_intent") == "index" or self.is_hidden_record(r)}
         for value in page.meta.get("refresh", []):
             match = re.fullmatch(r"\s*0\s*;\s*url\s*=\s*['\"]?([^'\"\s]+)['\"]?\s*", value, re.I)
             if match:
@@ -774,6 +784,7 @@ class Checker:
         extracted = {}
         titles, descriptions = defaultdict(list), defaultdict(list)
         self.stubs = {}
+        self.hidden = {path for path in self.pages if self.is_hidden_record(self.records.get(path, {}))}
         for path, page in sorted(self.pages.items()):
             info = page.extracted()
             extracted[path] = info
@@ -810,13 +821,16 @@ class Checker:
             for required in self.records.get(path, {}).get("protected_fragments", []):
                 if required not in page.ids:
                     self.finding("DISC-06", "protected-fragment", path, required, "retained original fragment")
+            if path in self.hidden and not any(re.search(r"\bnoindex\b", v.lower()) for v in page.meta.get("robots", [])):
+                self.finding("DISC-02", "hidden-page-indexable", path, page.meta.get("robots", []), "meta robots noindex on a registered hidden page")
             for name, values in page.meta.items():
                 if name in ("robots", "googlebot", "bingbot", "oai-searchbot", "perplexitybot", "x-robots-tag"):
                     for value in values:
                         v = value.lower()
                         if re.search(r"\b(noindex|none|nofollow|nosnippet|noarchive|nocache|noimageindex)\b|"
                                      r"max-snippet\s*:\s*0\b|max-image-preview\s*:\s*none", v):
-                            self.finding("DISC-02", "blocking-index-directive", path, {name: value}, "indexable, followable, snippet-eligible")
+                            if path not in self.hidden:
+                                self.finding("DISC-02", "blocking-index-directive", path, {name: value}, "indexable, followable, snippet-eligible")
                 for value in values:
                     self.terminology(path, value, "metadata:" + name)
                     if name in ("article:modified_time", "og:updated_time", "last-modified"):
@@ -859,7 +873,7 @@ class Checker:
             if node not in reachable:
                 reachable.add(node)
                 queue.extend(sorted(self.graph[node] - reachable))
-        for path in sorted(set(self.pages) - reachable - set(self.stubs)):
+        for path in sorted(set(self.pages) - reachable - set(self.stubs) - self.hidden):
             self.finding("DISC-07", "orphan-page", path, "unreachable from homepage via HTML anchors", "crawlable path")
         return extracted, sorted(reachable & set(self.pages))
 

@@ -14,12 +14,12 @@ This is a supplementary directory of public references, not an access policy or 
 
 The methodology pages are reference-only: no course enrollment is required.
 
-## AAM Agent Workflow, Free Resources and Courses
+## Free Resources and Courses
 
-- [AAM Agent Workflow](https://aiarchitectmastery.com/agent-workflow/): A free template repository for the AI Driven Development Methodology (PRD, PLAN, TASK, IMPLEMENTATION), delivered as plain Markdown files: templates for the PRD, PLAN and TASK, an IMPLEMENTATION review checklist and reusable prompts. The current release is BETA 2.0.0. The email signup on that page takes you to the repository and starts a three-day onboarding guide. It is not an agent or an installer, and nothing runs on its own.
 - [Free Resources](https://aiarchitectmastery.com/free-resources/): Prompts and templates from the AAM videos, sent free by email. The first resource is the AAM Prompt Pack: every prompt in the AAM Agent Workflow, currently the agent guidance review prompts (review the Copilot instructions, custom agents and prompt files a project already has, one approved change at a time) and the fresh session handoff prompts. The pack follows the AAM Agent Workflow releases. The prompts do not enforce tool permissions or guarantee performance gains.
 - [AAM email list](https://aiarchitectmastery.com/#contact): The homepage form joins the AAM email list: founding price news for Mastering AI Driven Development and practical insights on the AI Driven Development Methodology. A free resource is sent only if it is ticked in the form.
 - [Courses](https://aiarchitectmastery.com/courses/): AI Architect Mastery courses for experienced developers: GitHub Copilot certification (GH-300) preparation now, and Mastering AI Driven Development coming soon. Check the linked provider for current availability and pricing; Mastering AI Driven Development is not available for enrollment yet.
+- [Mastering AI Driven Development, Module 1](https://aiarchitectmastery.com/courses/aidrivendevelopment/): Early access to Module 1, the free introduction: four video lessons on replacing "the agent says it's done" with a reviewable basis for deciding whether to proceed. Modules 2–6 are coming; dates may be updated. The full course is not available for enrollment yet.
 
 ## GH-300 Certification Documentation
 

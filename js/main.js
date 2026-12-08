@@ -260,7 +260,9 @@
     // after their label; Udemy CTAs fire udemy_course_click with cta_id=<label>.
     'cta-home-hero', 'cta-gh300-offer-home', 'cta-home-early-access',
     'cta-gh300-offer-home-end', 'cta-courses-early-access', 'cta-gh300-nav',
-    'social-tiktok'
+    'social-tiktok',
+    // C009 Module 1 page link on /courses/ (TASK-27)
+    'cta-courses-c009-module1'
   ]);
   const udemyCoursePath = '/course/github-copilot-gh-300-certification-prep/';
   document.addEventListener('click', function (e) {

@@ -377,6 +377,55 @@
       "kind": "image",
       "path": "methodology/images/aam-methodology-escalation-example-narrow.svg",
       "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-css",
+      "indexing_intent": "render-resource",
+      "kind": "stylesheet",
+      "path": "courses/aidrivendevelopment/course.css",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-js",
+      "indexing_intent": "render-resource",
+      "kind": "script",
+      "path": "courses/aidrivendevelopment/course.js",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-cover-l01",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/C009-M01-L01-cover.webp",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-cover-l02",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/C009-M01-L02-cover.webp",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-cover-l03",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/C009-M01-L03-cover.webp",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-cover-l04",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/C009-M01-L04-cover.webp",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-m01-instructor-image",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/instructor-ari-400.webp",
+      "public_status": "public"
     }
   ],
   "contract_kind": "aam-public-check",
@@ -449,10 +498,10 @@
         "AAM-C002"
       ],
       "content_id": "AAM-P034",
-      "indexing_intent": "index",
+      "indexing_intent": "noindex",
       "journey": "lead-magnet-onboarding",
       "modified_at": null,
-      "page_type": "lead-magnet-landing",
+      "page_type": "hidden-beta-page",
       "path": "agent-workflow/index.html",
       "preferred_url": "https://aiarchitectmastery.com/agent-workflow/",
       "protected_fragments": [
@@ -1304,6 +1353,38 @@
         {
           "target": "AAM-P001",
           "type": "parent"
+        }
+      ]
+    },
+    {
+      "concept_ids": [
+        "AAM-C038"
+      ],
+      "content_id": "AAM-P038",
+      "indexing_intent": "index",
+      "journey": "existing-commercial-offers",
+      "modified_at": null,
+      "page_type": "course-landing",
+      "path": "courses/aidrivendevelopment/index.html",
+      "preferred_url": "https://aiarchitectmastery.com/courses/aidrivendevelopment/",
+      "protected_fragments": [
+        "lesson-1",
+        "lesson-2",
+        "lesson-3",
+        "lesson-4",
+        "main",
+        "primary-nav",
+        "year"
+      ],
+      "protected_video_ids": [],
+      "relations": [
+        {
+          "target": "AAM-P036",
+          "type": "parent"
+        },
+        {
+          "target": "AAM-P010",
+          "type": "related"
         }
       ]
     }
