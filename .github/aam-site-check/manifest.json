@@ -146,9 +146,9 @@
       "sha256": "b7726e791c3ebd1c5e85ee6251455d31be7e8ec2c0f5fdc74ab3247bd49ece89"
     },
     {
-      "bytes": 28666,
+      "bytes": 31254,
       "path": "courses/aidrivendevelopment/images/C009-M01-L01-cover.webp",
-      "sha256": "2d5b0511b5bbdac96b50a4c370544d65ab2a80171a3cdbcd72c89538e1eaf1e2"
+      "sha256": "847008d268dcd2d741899e8a109a2482cd6c93b89ac01ef331af6aa06a22ceca"
     },
     {
       "bytes": 25176,
@@ -171,9 +171,9 @@
       "sha256": "c95b6f3e768a5d33252ebe5f02f850c3e32feea3a0d705da1c22870afd7d4f20"
     },
     {
-      "bytes": 65936,
+      "bytes": 65629,
       "path": "courses/aidrivendevelopment/index.html",
-      "sha256": "6d08ef2138f798be525292ed203a51869c55dc962bb44eec21ec21fdb0dea748"
+      "sha256": "f3b97c384e1fb7b489279fc1245c5d3bf6163a54ed9abc9ef01df729fdc0045c"
     },
     {
       "bytes": 14622,
@@ -487,5 +487,5 @@
     }
   ],
   "schema_version": 1,
-  "sha256": "0b8a0cbadfc56092afa77e385e0010615d7a87ec0d36356493f2557ca72003f4"
+  "sha256": "871ae9a1925bfea6a58e6df5b4a46ebf826db57899624e61aa5afcf02d43615b"
 }
