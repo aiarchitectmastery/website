@@ -302,7 +302,8 @@
   const leadForms = {
     '41342389': 'lm002_form', // MailerLite form 4TDpWG (AAM Agent Workflow, LM-002)
     '48855836': 'lm_form', // MailerLite LM-FORM pzf8Rl (homepage #contact + /free-resources/; page from page_location)
-    '48890602': 'c_form' // MailerLite C-FORM CxESYl (/gh-300/#cheat-sheet, course gift LM-001; course lead PRD W7)
+    '48890602': 'c_form', // MailerLite C-FORM CxESYl (/gh-300/#cheat-sheet, course gift LM-001; course lead PRD W7)
+    '49850136': 'c9_gate' // MailerLite C009-GATE-FORM UbKDBe (/courses/aidrivendevelopment/ lessons 3-4, group C009-early-access)
   };
 
   function isVisibleSuccess(success) {

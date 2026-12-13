@@ -136,14 +136,14 @@
       "sha256": "e81d5b5836fc69a37b9ac0265edd19942b365b5b82efd700cde0ce03acdf33aa"
     },
     {
-      "bytes": 17830,
+      "bytes": 19205,
       "path": "courses/aidrivendevelopment/course.css",
-      "sha256": "35369d80b0039ff12fb3572f23887223670975ba6684590f3c9e2c3b2163ab25"
+      "sha256": "804a4bee81f90b32e936bf51c53aaab7fe85bd2dc0b5a6e3fd25efb6640a2d20"
     },
     {
-      "bytes": 17223,
+      "bytes": 28995,
       "path": "courses/aidrivendevelopment/course.js",
-      "sha256": "b7726e791c3ebd1c5e85ee6251455d31be7e8ec2c0f5fdc74ab3247bd49ece89"
+      "sha256": "2651b7043885d8b13081eba389a20930b66803bbf90ed5018737a056216bb4a5"
     },
     {
       "bytes": 31254,
@@ -171,9 +171,9 @@
       "sha256": "c95b6f3e768a5d33252ebe5f02f850c3e32feea3a0d705da1c22870afd7d4f20"
     },
     {
-      "bytes": 65629,
+      "bytes": 69333,
       "path": "courses/aidrivendevelopment/index.html",
-      "sha256": "f3b97c384e1fb7b489279fc1245c5d3bf6163a54ed9abc9ef01df729fdc0045c"
+      "sha256": "6e179515deafc6290cac7d4bb8b35539ebad76aeef8b11eb60d98c0bfb286b44"
     },
     {
       "bytes": 14622,
@@ -286,14 +286,14 @@
       "sha256": "e36c1766d254cca8b6ab48ceb153e3903d76905890235c59b8df9cd99a37b32d"
     },
     {
-      "bytes": 18841,
+      "bytes": 18973,
       "path": "js/main.js",
-      "sha256": "6b24ddb5c1404dc88364d995ae88c1854058f92cfa4777a9eb97ffba601b228b"
+      "sha256": "8a81d6848ddacad7dcaa1952ceabc42e1aa332a74c41e413372103c6e56a3913"
     },
     {
-      "bytes": 4389,
+      "bytes": 4501,
       "path": "llms.txt",
-      "sha256": "28143584432e25e5a96eba1e3d36fef6af01c3f4e22ae761d2f774b77be0d324"
+      "sha256": "f159a16589dff1fb91e7b7d3fb86ebfef244affd122f3ef509473dfa1d733f7c"
     },
     {
       "bytes": 7410,
@@ -487,5 +487,5 @@
     }
   ],
   "schema_version": 1,
-  "sha256": "871ae9a1925bfea6a58e6df5b4a46ebf826db57899624e61aa5afcf02d43615b"
+  "sha256": "736ee60313c8336ac8a9a4af4eebbbdfbe25119a73e225c21c451c25a02b45e7"
 }

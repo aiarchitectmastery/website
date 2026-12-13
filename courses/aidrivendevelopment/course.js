@@ -12,9 +12,14 @@
    4. Resume banner, "Continue where I left off" (module menu), "Back to Module 1" buttons in the
       sections below the module (they return to the lesson the visitor left, else lesson 1),
       completion panel, active-lesson highlight, next-lesson focus.
+   5a. Pre-launch soft gate (lessons 3-4 unlock with an email address via the MailerLite form
+      C009-GATE-FORM, or with ?c9u=1 from an email link; fail-open when the form does not render in
+      3 s) and the feedback box (MailerLite form C009-FEEDBACK) that opens after lesson 4 is marked
+      as watched. Both exist only while <body data-phase="prelaunch">. Browser storage: aam_c9_unlock,
+      aam_c9_email (pre-fills the feedback form; stays in this browser), aam_c9_feedback_open.
    5. Page events (see EVENTS): fixed names, fixed or numeric params, only through the existing
       window.gtag and only when the visitor has already accepted analytics. No new tag,
-      no CONSENT_VERSION change. Never sent: checkpoint ticks, the progress object, DOM text, URLs.
+      no CONSENT_VERSION change. Never sent: the progress object, email addresses, field values, DOM text, URLs.
    6. Launch switch helper: sets Thinkific links from THINKIFIC_COURSE_URL.
    The visual phase switch itself is pure CSS: <body data-phase="prelaunch|launch">. */
 (function () {
@@ -23,9 +28,21 @@
   // ===== LAUNCH CONFIG (single place, together with <body data-phase>) =====
   // PLACEHOLDER: set to the real Thinkific course URL at launch. Empty = not configured.
   var THINKIFIC_COURSE_URL = '';
+
+  // Optional MailerLite numeric webform ids (from list_forms/get_form). The success view is also detected
+  // inside the form wrappers, so the page works while these are empty. Keep the ids in js/main.js leadForms.
+  var GATE_FORM_ID = '49850136'; // C009-GATE-FORM (UbKDBe)
+  var FEEDBACK_FORM_ID = '49881424'; // C009-FEEDBACK (7AsIK1)
   // =======================================================================
 
   var STORAGE_KEY = 'aam_c009_m01_progress';
+  var UNLOCK_KEY = 'aam_c9_unlock';
+  var EMAIL_KEY = 'aam_c9_email';
+  var FEEDBACK_KEY = 'aam_c9_feedback_open';
+  var GATE_LESSONS = [3, 4];
+  var GATE_TIMEOUT_MS = 3000;
+  var PRELAUNCH = document.body.getAttribute('data-phase') === 'prelaunch';
+  var GATE_METHODS = ['form', 'email_link', 'fail_open'];
   var VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
   var lessons = Array.prototype.slice.call(document.querySelectorAll('.c9-lesson'));
   var count4 = lessons.length;
@@ -62,6 +79,23 @@
     try { window.gtag('event', name, params || {}); } catch (_) { /* never break the page */ }
   }
   function lessonId(n) { return n >= 1 && n <= 4 ? n : 0; }
+
+  // ---------- Gate and feedback state (prelaunch only) ----------
+  function readJson(key) {
+    try { return JSON.parse(window.localStorage.getItem(key) || 'null'); } catch (_) { return null; }
+  }
+  function writeJson(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* storage blocked: lasts for this visit */ }
+  }
+  var gateEl = PRELAUNCH ? $all('[data-c9-gate]') : [];
+  var gateHost = 0; // the first available gated lesson hosts the single form instance
+  GATE_LESSONS.forEach(function (n) { if (!gateHost && isAvail(n)) gateHost = n; });
+  var gateOn = gateEl.length > 0 && gateHost > 0;
+  var unlocked = gateOn && !!(readJson(UNLOCK_KEY) || {}).v; // persisted: form or email link
+  var failOpen = false; // this visit only; never stored
+  function isGated(n) {
+    return gateOn && !unlocked && !failOpen && GATE_LESSONS.indexOf(n) !== -1 && isAvail(n);
+  }
 
   // ---------- Launch switch helper ----------
   $all('[data-thinkific]').forEach(function (el) {
@@ -104,7 +138,6 @@
   var progressBar = $('.c9-progress');
   var progressFill = $('.c9-progress-bar');
   var resumeBox = $('#c9-resume');
-  var completeBox = $('#c9-complete');
   var resetBtn = $('.c9-reset');
   var continueLink = $('.c9-continue');
   var live = $('#c9-live');
@@ -119,7 +152,7 @@
     return 0;
   }
 
-  // Next buttons skip lessons that are not available; after the last one they lead to the self-check.
+  // Next buttons skip lessons that are not available; after the last one they lead to the feedback box.
   $all('.c9-next').forEach(function (btn) {
     var article = btn.closest('.c9-lesson');
     var n = lessons.indexOf(article) + 1;
@@ -128,8 +161,8 @@
       btn.setAttribute('href', '#lesson-' + nx);
       btn.textContent = 'Next lesson: ' + lessonTitle(nx) + ' →';
     } else {
-      btn.setAttribute('href', '#checkpoint');
-      btn.textContent = 'Next: the Module 1 self-check →';
+      btn.setAttribute('href', '#feedback');
+      btn.textContent = 'Next: give your feedback →';
     }
   });
   $all('[data-c9-start]').forEach(function (a2) { a2.setAttribute('href', '#lesson-' + firstAvailable()); });
@@ -173,7 +206,7 @@
       if (status) status.textContent = done ? '✓ Watched' : 'Not watched yet';
       var mark = $('.c9-mark', el);
       if (mark) {
-        mark.hidden = false;
+        mark.hidden = isGated(n);
         mark.setAttribute('aria-pressed', done ? 'true' : 'false');
         mark.textContent = done ? 'Watched ✓ (undo)' : 'Mark as watched';
       }
@@ -181,9 +214,15 @@
       if (navItem) {
         navItem.classList.toggle('is-done', done);
         var sr = $('.c9-nav-done', navItem);
-        if (sr) sr.textContent = done ? ' (watched)' : '';
+        if (sr) sr.textContent = done ? ' (watched)' : (isGated(n) ? ' (email to unlock)' : '');
+        var lockLabel = $('.t', navItem);
+        if (lockLabel) {
+          lockLabel.textContent = isGated(n) ? 'Email to unlock' : '';
+          lockLabel.classList.toggle('is-lock', isGated(n));
+        }
       }
     });
+    renderGate();
     if (progressText) {
       progressText.textContent = total === count4
         ? count + ' of ' + total + ' lessons watched'
@@ -194,23 +233,11 @@
       progressBar.setAttribute('aria-valuemax', String(total));
     }
     if (progressFill) progressFill.style.width = (total ? Math.round(count / total * 100) : 0) + '%';
-    if (completeBox) {
-      var allDone = total > 0 && count >= total;
-      completeBox.hidden = !allDone;
-      var ct = $('#c9-complete-title');
-      var cx = $('#c9-complete-text');
-      if (ct) ct.textContent = total === count4 ? 'All four lessons watched' : 'All available lessons watched';
-      if (cx) {
-        cx.textContent = total === count4
-          ? 'You have watched all four lessons. Work through the self-check below, then write the brief for your next real change.'
-          : 'You have watched all available lessons. The remaining lessons will be added to this page.';
-      }
-    }
     if (resetBtn) resetBtn.hidden = !(state.watched.length || state.last);
 
     // Where the visitor left off: used by "Continue where I left off" and every "Back to Module 1" button.
     var rt = resumeTarget();
-    var backHref = rt > 0 ? '#lesson-' + rt : (rt === -1 ? '#checkpoint' : '#lesson-' + firstAvailable());
+    var backHref = rt > 0 ? '#lesson-' + rt : (rt === -1 ? '#feedback' : '#lesson-' + firstAvailable());
     $all('[data-c9-return]').forEach(function (a3) {
       a3.setAttribute('href', backHref);
       a3.textContent = rt > 0 ? '← Back to Module 1 (Lesson ' + rt + ')' : '← Back to Module 1';
@@ -232,9 +259,9 @@
         if (target === -1) {
           strong.textContent = total === count4 ? 'All four lessons watched.' : 'All available lessons watched.';
           msg.appendChild(strong);
-          msg.appendChild(document.createTextNode(' Review the checkpoint and plan your next step.'));
-          link.textContent = 'Go to the checkpoint';
-          link.setAttribute('href', '#checkpoint');
+          msg.appendChild(document.createTextNode(' Tell me what to improve.'));
+          link.textContent = 'Give feedback';
+          link.setAttribute('href', '#feedback');
         } else {
           strong.textContent = 'Continue where you left off:';
           msg.appendChild(strong);
@@ -265,7 +292,8 @@
       var at = state.watched.indexOf(n);
       if (at === -1) {
         state.watched.push(n);
-        announce('Lesson ' + n + ' marked as watched.');
+        var fbOpened = n === availList[availList.length - 1] && showFeedback();
+        announce('Lesson ' + n + ' marked as watched.' + (fbOpened ? ' The feedback form is now open below the lessons.' : ''));
         track('c9_lesson_mark_watched', { lesson_id: lessonId(n) });
         if (!wasComplete && watchedCount() >= total) track('c9_module_complete');
       } else {
@@ -281,7 +309,7 @@
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
       state = { watched: [], last: 0 };
-      try { window.localStorage.removeItem(STORAGE_KEY); } catch (_) { /* ignore */ }
+      try { window.localStorage.removeItem(STORAGE_KEY); window.localStorage.removeItem(EMAIL_KEY); } catch (_) { /* ignore */ }
       render();
       announce('Progress reset.');
     });
@@ -300,6 +328,10 @@
     if (a2) {
       var hash = a2.getAttribute('href');
       window.setTimeout(function () { focusLessonFromHash(hash); }, 0);
+    }
+    if (e.target.closest('a[href="#feedback"]')) {
+      showFeedback();
+      window.setTimeout(focusFeedback, 0);
     }
     // Events: fixed labels only
     if (e.target.closest('#c9-resume a, .c9-continue')) track('c9_resume_click');
@@ -398,6 +430,239 @@
       });
     }, { rootMargin: '-120px 0px -40% 0px', threshold: [0, 0.1, 0.3, 0.6, 1] });
     lessons.forEach(function (el) { io.observe(el); });
+  }
+
+  // ---------- Soft gate: lessons 3-4 (prelaunch only) ----------
+  var gateWrap = $('#c9-gate-form');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var emailSeen = '';
+
+  function emailInput(wrap) { return wrap ? $('input[name="fields[email]"]', wrap) : null; }
+  function validEmail(v) { return typeof v === 'string' && v.length <= 254 && EMAIL_RE.test(v); }
+
+  function renderGate() {
+    if (!gateOn) return;
+    var closed = !unlocked && !failOpen;
+    gateEl.forEach(function (panel) {
+      var n = parseInt(panel.getAttribute('data-c9-gate'), 10);
+      var article = lessons[n - 1];
+      var locked = isGated(n);
+      panel.hidden = !locked;
+      var player = $('.c9-player', article);
+      if (player) player.hidden = locked;
+      var notice = $('.c9-gate-open', article);
+      if (notice) notice.hidden = !(failOpen && !unlocked && isAvail(n));
+      var ref = $('.c9-gate-ref', panel);
+      if (ref) {
+        ref.hidden = n === gateHost;
+        var refLink = $('a', ref);
+        if (refLink) {
+          refLink.setAttribute('href', '#lesson-' + gateHost);
+          refLink.textContent = 'Lesson ' + gateHost;
+        }
+      }
+    });
+    $all('[data-c9-locked-only]').forEach(function (el) { el.hidden = !closed; });
+    $all('[data-c9-unlocked-only]').forEach(function (el) { el.hidden = !unlocked; });
+    $all('[data-c9-join]').forEach(function (a2) {
+      a2.hidden = unlocked;
+      if (closed) {
+        a2.setAttribute('href', '#lesson-' + gateHost);
+        a2.textContent = 'Unlock lessons 3 and 4 →';
+      }
+    });
+  }
+
+  function unlockGate(method) {
+    if (!gateOn || unlocked || GATE_METHODS.indexOf(method) === -1) return;
+    if (method === 'fail_open') {
+      if (failOpen) return;
+      failOpen = true;
+    } else {
+      unlocked = true;
+      writeJson(UNLOCK_KEY, { v: 1, t: Date.now() });
+      if (method === 'form') {
+        if (!emailSeen) rememberEmail();
+        if (validEmail(emailSeen)) writeJson(EMAIL_KEY, { v: 1, e: emailSeen, t: Date.now() });
+      }
+    }
+    track('c9_gate_unlock', { method: method });
+    render();
+    if (method === 'form') {
+      announce('Lessons 3 and 4 unlocked.');
+      var facade = $('.c9-facade', lessons[gateHost - 1]);
+      if (facade) facade.focus({ preventScroll: true });
+    } else if (method === 'fail_open') {
+      announce('The unlock form could not be loaded, so lessons 3 and 4 are open.');
+    }
+  }
+
+  function rememberEmail() {
+    var input = emailInput(gateWrap);
+    var v = input && typeof input.value === 'string' ? input.value.trim() : '';
+    if (validEmail(v)) emailSeen = v;
+  }
+
+  // MailerLite renders its success view inside the form wrapper; the callback name needs the numeric id.
+  function isVisibleSuccess(el) {
+    if (!el || !el.isConnected || el.getClientRects().length === 0) return false;
+    for (var node = el; node; node = node.parentElement) {
+      var style = window.getComputedStyle(node);
+      if (node.hidden || style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0' ||
+          node.getAttribute('aria-hidden') === 'true') return false;
+    }
+    return true;
+  }
+  function watchSuccess(wrap, formId, onSuccess) {
+    if (!wrap) return;
+    var fired = false;
+    function fire() { if (fired) return; fired = true; onSuccess(); }
+    if (/^[0-9]+$/.test(formId)) {
+      var cb = 'ml_webform_success_' + formId;
+      var original = window[cb];
+      window[cb] = function () {
+        if (typeof original === 'function') original.apply(this, arguments);
+        fire();
+      };
+    }
+    if (typeof MutationObserver !== 'function') return;
+    var observer = new MutationObserver(function () {
+      if (isVisibleSuccess($('.ml-form-successBody', wrap))) { fire(); observer.disconnect(); }
+    });
+    observer.observe(wrap, { attributes: true, attributeFilter: ['class', 'style', 'hidden', 'aria-hidden'], childList: true, subtree: true });
+  }
+  function formRendered(wrap) {
+    var host = wrap ? $('.ml-embedded', wrap) : null;
+    return !!(host && host.children.length);
+  }
+
+  if (gateOn) {
+    // One form instance: it lives in the first available gated lesson; the other panel points to it.
+    if (gateWrap && gateHost !== 3) {
+      var hostPanel = gateEl.filter(function (p) { return p.getAttribute('data-c9-gate') === String(gateHost); })[0];
+      var slot = hostPanel ? $('.c9-gate-slot', hostPanel) : null;
+      if (slot) slot.appendChild(gateWrap);
+    }
+    if (gateWrap) {
+      ['input', 'change', 'submit'].forEach(function (type) { gateWrap.addEventListener(type, rememberEmail, true); });
+      watchSuccess(gateWrap, GATE_FORM_ID, function () { unlockGate('form'); });
+    }
+
+    // An email link (?c9u=1) opens the gate without the form; the parameter is removed from the address bar.
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has('c9u')) {
+        var viaEmail = params.get('c9u') === '1';
+        params.delete('c9u');
+        var query = params.toString();
+        window.history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+        if (viaEmail) unlockGate('email_link');
+      }
+    } catch (_) { /* no URL API: the gate stays as it is */ }
+
+    if (!unlocked) {
+      track('c9_gate_view');
+      // Fail-open: no viewer is left stuck behind a form that never loaded (ad blocker, network error).
+      var gateStart = Date.now();
+      (function checkForm() {
+        if (unlocked || failOpen || formRendered(gateWrap)) return;
+        if (Date.now() - gateStart >= GATE_TIMEOUT_MS) { unlockGate('fail_open'); return; }
+        window.setTimeout(checkForm, 250);
+      })();
+    }
+  }
+
+  // ---------- Feedback box (prelaunch only) ----------
+  var fbSection = PRELAUNCH ? $('#feedback') : null;
+  var fbWrap = fbSection ? $('#c9-feedback-form') : null;
+  var fbThanks = fbSection ? $('#c9-feedback-thanks') : null;
+  var fbNav = $('#c9-nav-feedback');
+  var fbState = (fbSection && readJson(FEEDBACK_KEY)) || {};
+
+  function prefillEmail() {
+    var rec = readJson(EMAIL_KEY);
+    var input = emailInput(fbWrap);
+    if (!rec || !validEmail(rec.e) || !input || input.value || input.getAttribute('data-c9-prefilled')) return false;
+    input.value = rec.e;
+    input.setAttribute('data-c9-prefilled', '1');
+    ['input', 'change'].forEach(function (type) { input.dispatchEvent(new Event(type, { bubbles: true })); });
+    return true;
+  }
+
+  // The embed shows its field labels as placeholders and names fields for screen readers by their field key.
+  // The page puts the question above each field instead (wording fixed here; keys are the MailerLite field names).
+  var FEEDBACK_QUESTIONS = {
+    c9_fb_useful: 'How useful was Module 1 for your own work? (1 = not at all, 5 = very)',
+    c9_fb_unclear: 'Where did you get lost or lose interest? (a lesson number or a moment)',
+    c9_fb_try: 'What will you try first in your own work after this module?',
+    c9_fb_next: 'What would you want from Modules 2–6 that Module 1 did not cover?',
+    c9_fb_role: 'Your role and years of experience (optional)'
+  };
+  function decorateFeedback() {
+    Object.keys(FEEDBACK_QUESTIONS).forEach(function (key) {
+      var field = $('[name="fields[' + key + ']"]', fbWrap);
+      var group = field ? field.closest('.ml-field-group') : null;
+      if (!field || !group || field.getAttribute('data-c9-labelled') || $('label', group)) return;
+      field.setAttribute('data-c9-labelled', '1');
+      if (!field.id) field.id = 'c9-fb-' + key;
+      var label = document.createElement('label');
+      label.className = 'c9-fb-q';
+      label.setAttribute('for', field.id);
+      label.textContent = FEEDBACK_QUESTIONS[key];
+      if (field.getAttribute('aria-required') === 'true') {
+        var req = document.createElement('span');
+        req.className = 'c9-fb-req';
+        req.textContent = ' (required)';
+        label.appendChild(req);
+      }
+      group.insertBefore(label, group.firstChild);
+      field.removeAttribute('aria-label');
+      field.setAttribute('placeholder', '');
+    });
+  }
+
+  // Returns true when the box was opened by this call (it was closed before).
+  function showFeedback() {
+    if (!fbSection || !fbSection.hidden) return false;
+    fbSection.hidden = false;
+    if (fbNav) fbNav.hidden = false;
+    writeJson(FEEDBACK_KEY, { v: 1, t: Date.now(), done: !!fbState.done });
+    prefillEmail();
+    return true;
+  }
+  function focusFeedback() {
+    var h = fbSection && !fbSection.hidden ? $('#feedback-title') : null;
+    if (h) h.focus({ preventScroll: true });
+  }
+  function feedbackSent() {
+    fbState.done = true;
+    writeJson(FEEDBACK_KEY, { v: 1, t: Date.now(), done: true });
+    if (fbWrap) fbWrap.remove();
+    if (fbThanks) fbThanks.hidden = false;
+    announce('Thank you. Your feedback has been sent.');
+  }
+
+  if (fbSection) {
+    if (fbState.done) {
+      if (fbWrap) fbWrap.remove();
+      if (fbThanks) fbThanks.hidden = false;
+    } else {
+      watchSuccess(fbWrap, FEEDBACK_FORM_ID, feedbackSent);
+    }
+    if (fbState.v || window.location.hash === '#feedback') showFeedback();
+    window.addEventListener('hashchange', function () { if (window.location.hash === '#feedback') showFeedback(); });
+    // The MailerLite embed may render after the box is open: label the questions and fill the email field when it appears.
+    if (fbWrap) {
+      decorateFeedback();
+      if (typeof MutationObserver === 'function') {
+        var fillWatch = new MutationObserver(function () {
+          decorateFeedback();
+          if (!fbSection.hidden) prefillEmail();
+        });
+        fillWatch.observe(fbWrap, { childList: true, subtree: true });
+        window.setTimeout(function () { fillWatch.disconnect(); }, 60000);
+      }
+    }
   }
 
   load();
