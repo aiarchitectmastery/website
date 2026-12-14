@@ -309,6 +309,13 @@
       "public_status": "public"
     },
     {
+      "asset_id": "AAM-c009-intro-social",
+      "indexing_intent": "index",
+      "kind": "social-image",
+      "path": "assets/images/c009-intro-social.jpg",
+      "public_status": "public"
+    },
+    {
       "asset_id": "AAM-A043",
       "indexing_intent": "index",
       "kind": "image",
@@ -418,6 +425,13 @@
       "indexing_intent": "render-resource",
       "kind": "image",
       "path": "courses/aidrivendevelopment/images/C009-M01-L04-cover.webp",
+      "public_status": "public"
+    },
+    {
+      "asset_id": "AAM-c009-cover",
+      "indexing_intent": "render-resource",
+      "kind": "image",
+      "path": "courses/aidrivendevelopment/images/C009-cover.webp",
       "public_status": "public"
     },
     {

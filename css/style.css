@@ -455,6 +455,10 @@ img.video-facade-thumb {
   text-transform: uppercase; letter-spacing: 0.6px;
   margin-bottom: 14px;
 }
+.course-card-cover {
+  display: block; width: 100%; max-width: 640px; height: auto; aspect-ratio: 16 / 9;
+  margin: 0 0 20px; border-radius: 8px; border: 1px solid var(--color-card-border);
+}
 .course-card h3 { color: var(--color-heading); }
 .course-card h4 { color: var(--color-text-strong); margin-bottom: 0.5em; }
 .course-lead { font-size: 1.05rem; }
