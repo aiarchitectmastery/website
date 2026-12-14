@@ -6,9 +6,9 @@
       "sha256": "488c1a543819c13d2d32ace99eb4fc424f85961e2c0e71085cb48bed541bba2f"
     },
     {
-      "bytes": 16625,
+      "bytes": 16745,
       "path": "about/index.html",
-      "sha256": "aa73bf81e6c26ac60de2208750f7a2d060bc27d3a0bcf3c9640bda0df9b1db89"
+      "sha256": "badea22e8d44d29f1d532da75b999525fc9cbd46d99c380cb8bda0002d4e91c1"
     },
     {
       "bytes": 19996,
@@ -136,14 +136,14 @@
       "sha256": "e81d5b5836fc69a37b9ac0265edd19942b365b5b82efd700cde0ce03acdf33aa"
     },
     {
-      "bytes": 19205,
+      "bytes": 19335,
       "path": "courses/aidrivendevelopment/course.css",
-      "sha256": "804a4bee81f90b32e936bf51c53aaab7fe85bd2dc0b5a6e3fd25efb6640a2d20"
+      "sha256": "f65104dd5d2e4d28ccd33a16c4d73b99ef74bc809d911d5aa3039b8e4b5b2086"
     },
     {
-      "bytes": 28995,
+      "bytes": 29023,
       "path": "courses/aidrivendevelopment/course.js",
-      "sha256": "2651b7043885d8b13081eba389a20930b66803bbf90ed5018737a056216bb4a5"
+      "sha256": "35ea55bc0e88ba8d6f3781052b32fe3d285b70a965d29be2e20a07d94677d73b"
     },
     {
       "bytes": 31254,
@@ -171,9 +171,9 @@
       "sha256": "c95b6f3e768a5d33252ebe5f02f850c3e32feea3a0d705da1c22870afd7d4f20"
     },
     {
-      "bytes": 69333,
+      "bytes": 64525,
       "path": "courses/aidrivendevelopment/index.html",
-      "sha256": "6e179515deafc6290cac7d4bb8b35539ebad76aeef8b11eb60d98c0bfb286b44"
+      "sha256": "5e9ed855e1a3c7bbb5f443c23594e5957e39cca17777b8234bde52697c3bbcf7"
     },
     {
       "bytes": 14622,
@@ -181,9 +181,9 @@
       "sha256": "1ac6ab2b9fd5ad18401eb870bb67d1626970f15ac217d7aece78b625b9162752"
     },
     {
-      "bytes": 35447,
+      "bytes": 35604,
       "path": "css/style.css",
-      "sha256": "a445819737b9c330fb72da2cda284db49376dab89cd158110983a660a2e7479d"
+      "sha256": "4667d796edff6ae1ace43104948c3961facef736a97fbd8544fbc47952fad3c3"
     },
     {
       "bytes": 55869,
@@ -487,5 +487,5 @@
     }
   ],
   "schema_version": 1,
-  "sha256": "736ee60313c8336ac8a9a4af4eebbbdfbe25119a73e225c21c451c25a02b45e7"
+  "sha256": "fbf06105eebcabae6ffb4f0f52eb30b6d8cc8ee62cad466db6676b2ab66e6d91"
 }

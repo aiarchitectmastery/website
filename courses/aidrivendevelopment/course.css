@@ -70,18 +70,21 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 
 /* ---------- Section helpers ---------- */
 .c9-section-sub { color: var(--color-text-muted); max-width: 760px; margin: 0 0 1.6em; font-size: 1.05rem; }
-.c9-outcomes { list-style: none; margin: 0 0 1.4em; padding: 0; display: grid; gap: 14px; }
-@media (min-width: 768px) { .c9-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.c9-outcomes li {
-  background: var(--color-card-bg-alt); border-left: 3px solid var(--color-heading);
-  border-radius: 6px; padding: 16px 18px;
+/* Condensed outcomes in the hero (moved up from the former outcomes section) */
+.c9-hero-outcomes { margin: 1.8em 0 0; }
+.c9-hero-outcomes h2 { font-size: 1.15rem; margin: 0 0 0.8em; text-align: center; }
+.c9-hero-outcomes ul {
+  list-style: none; margin: 0 0 1em; padding: 0; text-align: left;
+  display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.c9-outcomes strong { display: block; color: var(--color-text-strong); margin-bottom: 4px; }
-.c9-outcomes span { color: var(--color-text-muted); font-size: 0.97rem; }
+.c9-hero-outcomes li {
+  background: var(--color-card-bg); border: 1px solid var(--color-card-border);
+  border-radius: var(--radius); padding: 14px 16px;
+  font-weight: 700; color: var(--color-text-strong); line-height: 1.35;
+}
+@media (min-width: 768px) { .c9-hero-outcomes ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.c9-hero-outcomes .c9-promise { margin: 0; font-size: 0.92rem; font-weight: 400; color: var(--color-text-muted); text-align: center; }
 
-.c9-prereq { margin-top: 1.6em; }
-.c9-prereq h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
-.c9-audience h3 { font-size: 1.2rem; }
 
 /* ---------- Route ---------- */
 .c9-route { list-style: none; margin: 1.4em 0; padding: 0; display: grid; gap: 12px; }
@@ -238,7 +241,6 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 .c9-soon img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; opacity: 0.55; filter: grayscale(0.5); }
 .c9-soon p { margin: 8px 0 0; font-weight: 700; color: var(--color-text-strong); }
 .c9-lesson[data-availability="soon"] .c9-player,
-.c9-lesson[data-availability="soon"] .c9-do,
 .c9-lesson[data-availability="soon"] .c9-recap,
 .c9-lesson[data-availability="soon"] .c9-actions { display: none; }
 .c9-lesson[data-availability="soon"] .c9-status { color: var(--color-highlight); }
@@ -259,12 +261,6 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 
 .c9-body { margin-top: 18px; }
 .c9-learn { margin: 0 0 14px; }
-.c9-do {
-  background: rgba(255, 249, 196, 0.08); border-left: 4px solid var(--color-highlight);
-  border-radius: 4px; padding: 12px 16px; margin: 14px 0;
-}
-.c9-do h4 { margin: 0 0 4px; color: var(--color-highlight); font-size: 1rem; }
-.c9-do p { margin: 0; }
 .c9-recap { margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--color-heading); }
 
 /* accordions (native details/summary: keyboard operable) */
@@ -295,9 +291,6 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 .c9-links .why { display: block; font-size: 0.9rem; color: var(--color-text-muted); margin-top: 2px; }
 .c9-links a { font-weight: 700; }
 
-/* ---------- After Module 1 ---------- */
-.c9-two { display: grid; gap: 18px; }
-@media (min-width: 768px) { .c9-two { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Soft gate (lessons 3-4, prelaunch) ---------- */
 .c9-gate {
@@ -307,6 +300,7 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 .c9-gate-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; opacity: 0.55; filter: grayscale(0.5); }
 .c9-gate-body h4 { margin: 0 0 6px; font-size: 1.2rem; color: var(--color-text-strong); }
 .c9-gate-body p { margin: 0 0 0.8em; }
+.c9-watched-note { margin: 0 0 12px; font-size: 0.85rem; color: var(--color-text-muted); }
 .c9-gate-small { font-size: 0.85rem; color: var(--color-text-muted); }
 .c9-gate .mailerlite-wrap { margin: 0.6em 0 0.8em; }
 .c9-gate-open {
@@ -331,6 +325,10 @@ body[data-phase="launch"] [data-phase-show="prelaunch"] { display: none !importa
 .c9-fb-q { display: block; margin: 0 0 6px; font-size: 0.92rem; line-height: 1.4; color: #fff; text-align: left; }
 .c9-fb-req { color: var(--color-text-muted); }
 .c9-feedback-thanks p { margin: 0; }
+.c9-join .mailerlite-wrap { margin: 0.8em 0; }
+.c9-join-done { background: rgba(199, 123, 165, 0.12); border: 1px solid var(--color-heading); border-radius: var(--radius); padding: 16px 20px; margin: 0.6em 0 0; }
+.c9-join-done h3 { margin: 0 0 6px; }
+.c9-join-done p { margin: 0 0 0.6em; }
 .c9-onlist { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--color-heading); }
 
 /* Author display rules (.btn etc.) must not override the hidden attribute used by course.js. */

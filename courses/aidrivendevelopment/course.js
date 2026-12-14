@@ -204,6 +204,8 @@
       el.classList.toggle('is-done', done);
       var status = $('.c9-status', el);
       if (status) status.textContent = done ? '✓ Watched' : 'Not watched yet';
+      var watchedNote = $('.c9-watched-note', el);
+      if (watchedNote) watchedNote.hidden = isGated(n);
       var mark = $('.c9-mark', el);
       if (mark) {
         mark.hidden = isGated(n);
@@ -452,25 +454,21 @@
       if (player) player.hidden = locked;
       var notice = $('.c9-gate-open', article);
       if (notice) notice.hidden = !(failOpen && !unlocked && isAvail(n));
-      var ref = $('.c9-gate-ref', panel);
-      if (ref) {
-        ref.hidden = n === gateHost;
-        var refLink = $('a', ref);
-        if (refLink) {
-          refLink.setAttribute('href', '#lesson-' + gateHost);
-          refLink.textContent = 'Lesson ' + gateHost;
-        }
-      }
     });
     $all('[data-c9-locked-only]').forEach(function (el) { el.hidden = !closed; });
     $all('[data-c9-unlocked-only]').forEach(function (el) { el.hidden = !unlocked; });
-    $all('[data-c9-join]').forEach(function (a2) {
-      a2.hidden = unlocked;
-      if (closed) {
-        a2.setAttribute('href', '#lesson-' + gateHost);
-        a2.textContent = 'Unlock lessons 3 and 4 →';
-      }
-    });
+    // The join form never loaded (fail-open): nothing on the page may point to it.
+    var formGone = failOpen && !unlocked;
+    var joinSection = $('#join');
+    if (joinSection) joinSection.hidden = formGone;
+    // The next-step button is also a join link: it disappears once the viewer is on the list.
+    $all('[data-c9-join-link]').forEach(function (el) { el.hidden = formGone || (unlocked && el.hasAttribute('data-c9-join')); });
+    var joinForm = $('#c9-join-form');
+    if (joinForm) joinForm.hidden = unlocked;
+    var joinDone = $('#c9-join-done');
+    if (joinDone) joinDone.hidden = !unlocked;
+    var watch = $('[data-c9-join-watch]');
+    if (watch) watch.setAttribute('href', '#lesson-' + gateHost);
   }
 
   function unlockGate(method) {
@@ -489,9 +487,9 @@
     track('c9_gate_unlock', { method: method });
     render();
     if (method === 'form') {
-      announce('Lessons 3 and 4 unlocked.');
-      var facade = $('.c9-facade', lessons[gateHost - 1]);
-      if (facade) facade.focus({ preventScroll: true });
+      announce('You are on the list. Lessons 3 and 4 unlocked.');
+      var watchLink = $('[data-c9-join-watch]');
+      if (watchLink) watchLink.focus({ preventScroll: true });
     } else if (method === 'fail_open') {
       announce('The unlock form could not be loaded, so lessons 3 and 4 are open.');
     }
@@ -537,12 +535,7 @@
   }
 
   if (gateOn) {
-    // One form instance: it lives in the first available gated lesson; the other panel points to it.
-    if (gateWrap && gateHost !== 3) {
-      var hostPanel = gateEl.filter(function (p) { return p.getAttribute('data-c9-gate') === String(gateHost); })[0];
-      var slot = hostPanel ? $('.c9-gate-slot', hostPanel) : null;
-      if (slot) slot.appendChild(gateWrap);
-    }
+    // One form instance, in the #join section; the gate panels link to it.
     if (gateWrap) {
       ['input', 'change', 'submit'].forEach(function (type) { gateWrap.addEventListener(type, rememberEmail, true); });
       watchSuccess(gateWrap, GATE_FORM_ID, function () { unlockGate('form'); });

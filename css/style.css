@@ -636,6 +636,9 @@ img.video-facade-thumb {
   text-align: center;
 }
 .docs-hero h1 { margin-bottom: 0.3em; }
+/* About page: tighter gap between the heading and the profile photo */
+.docs-hero.about-hero { padding-bottom: 8px; }
+.about-profile { padding-top: 24px; }
 .docs-hero .lead {
   font-size: 1.15rem; max-width: 760px;
   margin: 0 auto 1.5em; color: var(--color-text);
