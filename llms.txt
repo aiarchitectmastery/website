@@ -36,3 +36,4 @@ The methodology pages are reference-only: no course enrollment is required.
 
 - [Ari Vilkman — AI Architect](https://aiarchitectmastery.com/about/): Ari Vilkman is an AI Architect and the founder of AI Architect Mastery and Data Integration Mastery; he created the AI Driven Development Methodology (PRD → PLAN → TASK → IMPLEMENTATION).
 - [YouTube channel](https://www.youtube.com/@AIArchitectMastery): AAM videos supporting the written references.
+- [Privacy Policy](https://aiarchitectmastery.com/privacy/): What the site collects (email address through MailerLite forms; Google Analytics only after "Accept"), browser storage, YouTube embeds, your GDPR rights and how to request data deletion.

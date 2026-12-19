@@ -1401,6 +1401,33 @@
           "type": "related"
         }
       ]
+    },
+    {
+      "concept_ids": [
+        "AAM-C039"
+      ],
+      "content_id": "AAM-P039",
+      "indexing_intent": "index",
+      "journey": "legal-information",
+      "modified_at": null,
+      "page_type": "privacy-policy",
+      "path": "privacy/index.html",
+      "preferred_url": "https://aiarchitectmastery.com/privacy/",
+      "protected_fragments": [
+        "controller",
+        "data-deletion",
+        "main",
+        "primary-nav",
+        "your-rights",
+        "year"
+      ],
+      "protected_video_ids": [],
+      "relations": [
+        {
+          "target": "AAM-P001",
+          "type": "parent"
+        }
+      ]
     }
   ],
   "rules": {
